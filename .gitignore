@@ -1,13 +1,15 @@
 node_modules/
-build/
-dist/
-coverage/
-.DS_Store
-*.log
-.env*
+.next/
+.rakan-qa/
+.env
+.env.*
 !.env.example
-
-# studio app
-studio/playwright-report/
-studio/test-results/
-studio/dist/
+*.tsbuildinfo
+*.p12
+*.jks
+*.keystore
+*.apk.idsig
+android/build/
+.DS_Store
+playwright-report/
+test-results/
