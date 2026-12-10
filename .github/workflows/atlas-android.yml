@@ -1,0 +1,107 @@
+name: ATLAS Android
+
+# Builds the native APK, then runs it on a real Android emulator at phone
+# resolution and captures screenshots, a screen recording and the engine log.
+# The emulator job is the evidence gate: a green build alone does not count.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android/atlas/**"
+      - "tools/atlas/**"
+      - "android/build-atlas.sh"
+      - ".github/workflows/atlas-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: APK (aapt2 + javac + d8)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install pinned platform and build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Compile, align, sign, verify
+        env:
+          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-35/android.jar
+          ANDROID_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/35.0.0
+        run: bash android/build-atlas.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-apk
+          path: |
+            public/releases/atlas/*.apk
+            public/releases/atlas/*.sha256
+
+  emulator:
+    name: Runtime proof on Pixel-class emulator
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: atlas-apk
+          path: artifacts
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Boot emulator, install, drive with touch, capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -x
+            adb shell wm size
+            adb shell wm density
+            adb install -r artifacts/*.apk
+            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true
+            sleep 15
+            adb exec-out screencap -p > shot-01-portrait.png
+            adb shell screenrecord --time-limit 18 --bit-rate 6000000 /sdcard/atlas-demo.mp4 &
+            sleep 6
+            adb shell input swipe 540 1250 900 1000 350
+            sleep 2
+            adb exec-out screencap -p > shot-02-orbit.png
+            adb shell input tap 540 1150
+            sleep 3
+            adb exec-out screencap -p > shot-03-tap.png
+            sleep 8
+            adb pull /sdcard/atlas-demo.mp4 atlas-demo.mp4 || true
+            adb shell settings put system accelerometer_rotation 0
+            adb shell settings put system user_rotation 1
+            sleep 5
+            adb exec-out screencap -p > shot-04-landscape.png
+            adb shell settings put system user_rotation 0
+            sleep 3
+            adb exec-out screencap -p > shot-05-back-portrait.png
+            adb shell dumpsys SurfaceFlinger --list | head -20 || true
+            adb logcat -d -s ATLAS:* AndroidRuntime:E > logcat-atlas.txt || true
+            tail -60 logcat-atlas.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-emulator-proof
+          path: |
+            shot-*.png
+            atlas-demo.mp4
+            logcat-atlas.txt
