@@ -25,7 +25,7 @@
  *     int32 pointFirst, int32 pointCount, int32 isHole
  *   }
  *   point[pointCount] { float lat, float lon }   // degrees, WGS84
- *   byte[stringBytes]  // UTF-8 names, NUL-free, offset-length by nameOff/isoOff pairs
+ *   byte[stringBytes]  // UTF-8 names, each NUL-terminated; nameOff/isoOff point at the start
  *
  * Usage: node tools/atlas/build-countries.mjs [--tolerance 0.05] [--min-area 0.01]
  */
@@ -171,7 +171,7 @@ let stringBytes = 0;
 
 const intern = (s) => {
   const off = stringBytes;
-  const buf = Buffer.from(s, "utf8");
+  const buf = Buffer.concat([Buffer.from(s, "utf8"), Buffer.from([0])]);
   strings.push(buf);
   stringBytes += buf.length;
   return off;
@@ -180,7 +180,9 @@ const intern = (s) => {
 for (const feature of raw.features) {
   const props = feature.properties || {};
   const name = props.name || props.ADMIN || props.NAME || "?";
-  const iso = props["ISO3166-1-Alpha-2"] || props.ISO_A2 || "";
+  const isoRaw = String(props["ISO3166-1-Alpha-2"] || props.ISO_A2 || "");
+  // Natural Earth marks disputed / unrecognised areas "-99": keep the shape, drop the code.
+  const iso = /^[A-Z]{2}$/.test(isoRaw) ? isoRaw : "";
   const display = AR[name] || name;
   const geom = feature.geometry;
   if (!geom) continue;

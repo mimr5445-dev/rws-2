@@ -82,32 +82,44 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             set -x
-            adb shell wm size
-            adb shell wm density
             adb install -r artifacts/*.apk
-            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true
-            sleep 22
-            adb exec-out screencap -p > shot-01-portrait-1080.png
+            shot () {
+              name=$1; shift
+              adb shell am force-stop studio.rakanws.atlas
+              adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity "$@" >/dev/null
+              sleep 14
+              adb exec-out screencap -p > "$name"
+              adb shell run-as studio.rakanws.atlas true >/dev/null 2>&1 || true
+            }
 
-            # expand the bottom sheet with a real finger drag on the handle
-            adb shell input swipe 540 2210 540 1450 450
-            sleep 6
-            adb exec-out screencap -p > shot-02-panels.png
-            adb shell input swipe 540 1500 540 2230 350
-            sleep 4
-
-            # second device profile: 720p phone, smoother on software rendering
+            # --- stage isolation pass: same pose, one rendering stage off at a time
             adb shell wm size 720x1560
             adb shell wm density 320
             sleep 8
-            adb exec-out screencap -p > shot-03-720p.png
-            adb shell screenrecord --time-limit 20 --bit-rate 4000000 /sdcard/atlas-demo.mp4 &
+            shot dbg-0-baseline.png --ez t 10 --es dbg static
+            shot dbg-1-nopost.png   --ez t 10 --es dbg static,nopost
+            shot dbg-2-nobump.png   --ez t 10 --es dbg static,nobump
+            shot dbg-3-noshadow.png --ez t 10 --es dbg static,noshadow
+            shot dbg-4-nonight.png  --ez t 10 --es dbg static,nonight
+            shot dbg-5-nomarker.png --ez t 10 --es dbg static,nomarker
+
+            # --- deliverables
+            adb shell wm size reset
+            adb shell wm density reset
+            sleep 6
+            shot shot-01-portrait-1080.png --ez demo true
+            shot shot-02-panels.png --ez demo true --ei tab 1
+
+            adb shell wm size 720x1560
+            adb shell wm density 320
             sleep 8
-            adb shell input tap 360 800
-            sleep 12
+            shot shot-03-720p.png --ez demo true
+            adb shell screenrecord --time-limit 20 --bit-rate 6000000 /sdcard/atlas-demo.mp4 &
+            sleep 4
+            adb shell input tap 360 780
+            sleep 20
             adb pull /sdcard/atlas-demo.mp4 atlas-demo.mp4 || true
 
-            # landscape: rotate the logical display, not just the sensor
             adb shell wm size 2340x1080
             adb shell wm density 440
             sleep 10
@@ -119,7 +131,7 @@ jobs:
             adb shell wm size
             adb shell wm density
             adb logcat -d -s ATLAS:* AndroidRuntime:E > logcat-atlas.txt || true
-            cat logcat-atlas.txt
+            grep -c . logcat-atlas.txt || true
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-emulator-proof

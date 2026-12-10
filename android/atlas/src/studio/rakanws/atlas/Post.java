@@ -139,7 +139,7 @@ final class Post {
   }
 
   /** Bright pass + separable blur + filmic composite onto the screen target. */
-  void composite(float exposure, float bloomStrength, float time) {
+  void composite(float exposure, float bloomStrength, float vignette, float time) {
     GLES30.glDisable(GLES30.GL_DEPTH_TEST);
     GLES30.glDepthMask(false);
     GLES30.glDisable(GLES30.GL_BLEND);
@@ -171,7 +171,7 @@ final class Post {
     GLES30.glUniform1i(uCompositeBloom, 1);
     GLES30.glUniform1f(uExposure, exposure);
     GLES30.glUniform1f(uBloom, bloomStrength);
-    GLES30.glUniform1f(uVignette, 0.32f);
+    GLES30.glUniform1f(uVignette, vignette);
     GLES30.glUniform1f(uTime, time);
     Gl.drawFullscreenQuad();
     GLES30.glActiveTexture(GLES30.GL_TEXTURE0);

@@ -57,7 +57,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
   private GLSurfaceView glView;
   private AtlasRenderer renderer;
   private FrameLayout root;
-  private LinearLayout topBar, timeline, sheet, header, tabs, content;
+  private LinearLayout topBar, topStack, timeline, sheet, header, tabs, content;
   private ScrollView scroller;
   private TextView fpsChip, glChip, statusLine, coordChip, timeLabel, playButton, speedChip, sheetButton;
   private TextView countryChip, countryFly, countryWaypoint;
@@ -71,6 +71,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
   private boolean scrubbing;
   private int speedIndex = 1;
   private boolean demo;
+  private int openTab = -1;
 
   private float downX, downY, lastX, lastY, pinchStart;
   private long downTime;
@@ -86,6 +87,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     getWindow().setNavigationBarColor(BG);
 
     demo = getIntent() != null && getIntent().getBooleanExtra("demo", false);
+    openTab = getIntent() != null ? getIntent().getIntExtra("tab", -1) : -1;
 
     root = new FrameLayout(this);
     root.setBackgroundColor(BG);
@@ -111,6 +113,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
       int top = insets.getSystemWindowInsetTop();
       int bottom = insets.getSystemWindowInsetBottom();
       topBar.setPadding(dp(10), dp(8) + top, dp(10), dp(8));
+      topStack.setPadding(0, 0, 0, 0);
       content.setPadding(dp(14), dp(6), dp(14), dp(14) + bottom);
       return insets;
     });
@@ -126,6 +129,46 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
       renderer.note("عرض تلقائي: الوحدة تسير والكاميرا تتابعها");
       setSheetTranslation(maxTrans, false);
     }
+    if (getIntent() != null && getIntent().hasExtra("t")) {
+      int t = getIntent().getIntExtra("t", 0);
+      renderer.scenario.playing = false;
+      renderer.scenario.time = t;
+    }
+    applyDebugFlags(getIntent() != null ? getIntent().getStringExtra("dbg") : null);
+    if (openTab >= 0 && openTab < 4) {
+      setTab(openTab);
+      setSheetTranslation(0, false);
+    }
+  }
+
+  /**
+   * Capture-rig switches used by CI to isolate a rendering stage in a single
+   * screenshot pass: --es dbg "nopost,nobump,nonight,noshadow,noborder,novig".
+   */
+  private void applyDebugFlags(String flags) {
+    if (flags == null || flags.isEmpty()) return;
+    for (String raw : flags.split(",")) {
+      String f = raw.trim().toLowerCase(Locale.US);
+      switch (f) {
+        case "nopost": renderer.look.post = false; break;
+        case "nobloom": renderer.look.bloom = 0f; break;
+        case "novig": renderer.look.vignette = 0f; break;
+        case "nobump": renderer.look.bump = 0f; break;
+        case "nonight": renderer.look.night = 0f; break;
+        case "noshadow": renderer.look.shadows = false; break;
+        case "noborder": renderer.look.borders = false; break;
+        case "nomarker": if (renderer.units != null) renderer.units.showMarker = false; break;
+        case "static":
+          renderer.look.followUnit = true;
+          renderer.look.cinematicDrift = false;
+          renderer.camera.altitude = 0.28f;
+          renderer.camera.tilt = 14f;
+          break;
+        default: break;
+      }
+    }
+    renderer.note("dbg: " + flags);
+    Log.i(TAG, "debug flags: " + flags);
   }
 
   @Override
@@ -212,21 +255,34 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     coordChip = label("", 10f, MUTED);
     row2.addView(coordChip);
 
-    statusLine = label("", 10f, MUTED);
-    statusLine.setSingleLine(true);
-    statusLine.setMinHeight(dp(16));
-    statusLine.setEllipsize(android.text.TextUtils.TruncateAt.END);
-
     column.addView(row);
     column.addView(row2);
-    column.addView(statusLine);
+
+    // Status is its own floating chip under the bar: the bar never has to grow
+    // for a long message, and the message never clips at a rounded edge.
+    statusLine = label("", 10.5f, TEXT);
+    statusLine.setBackground(shape(0xd90b121a, 10, EDGE));
+    statusLine.setPadding(dp(10), dp(5), dp(10), dp(5));
+    statusLine.setMaxLines(2);
+    statusLine.setVisibility(View.GONE);
+
+    LinearLayout stack = new LinearLayout(this);
+    stack.setOrientation(LinearLayout.VERTICAL);
+    stack.addView(column, new LinearLayout.LayoutParams(
+      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+      ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    slp.gravity = Gravity.START;
+    slp.topMargin = dp(6);
+    stack.addView(statusLine, slp);
 
     FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
       ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     lp.gravity = Gravity.TOP;
     lp.setMargins(dp(8), dp(6), dp(8), 0);
     topBar = column;
-    root.addView(topBar, lp);
+    topStack = stack;
+    root.addView(stack, lp);
   }
 
   // ---------------------------------------------------------------- timeline --
@@ -479,6 +535,37 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     t.setPadding(0, dp(12), 0, dp(4));
     content.addView(t);
   }
+
+  private String statusText;
+  private int statusSeq;
+  private static final long STATUS_HOLD_MS = 4200;
+
+  private void showStatus(String text, int color, boolean sticky) {
+    if (text == null || text.isEmpty()) return;
+    if (text.equals(statusText) && !sticky) return;
+    statusText = text;
+    statusLine.setText(text);
+    statusLine.setTextColor(color);
+    statusLine.setVisibility(View.VISIBLE);
+    int seq = ++statusSeq;
+    if (sticky) return;
+    statusLine.removeCallbacks(hideStatus);
+    statusLine.postDelayed(hideStatus, STATUS_HOLD_MS);
+    hideStatus.seq = seq;
+  }
+
+  private final Runnable hideStatus = new Runnable() {
+    int seq;
+
+    @Override
+    public void run() {
+      if (seq != statusSeq) return;
+      statusLine.animate().alpha(0f).setDuration(220).withEndAction(() -> {
+        statusLine.setVisibility(View.GONE);
+        statusLine.setAlpha(1f);
+      }).start();
+    }
+  };
 
   private TextView note(String text) {
     TextView t = label(text, 11f, MUTED);
@@ -796,12 +883,10 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     main.post(() -> {
       last = s;
       if (s.error != null) {
-        statusLine.setText("خطأ المحرك: " + s.error);
-        statusLine.setTextColor(DANGER);
+        showStatus("خطأ المحرك: " + s.error, DANGER, true);
         Log.e(TAG, s.error);
       } else {
-        statusLine.setText(s.message);
-        statusLine.setTextColor(MUTED);
+        showStatus(s.message, TEXT, false);
       }
       fpsChip.setText(String.format(Locale.US, "%.0f إطار/ث", s.fps) + (s.hdr ? " · HDR" : ""));
       glChip.setText(s.glVersion + " · " + rendererName(s.glRenderer));

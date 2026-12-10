@@ -14,6 +14,9 @@ final class Look {
   float symbolScale = 12000f; // metres of real size -> metres of symbolic size
   boolean borders = true;
   boolean shadows = true;
+  boolean post = true;        // filmic composite; off = raw scene blit
+  float bloom = 0.75f;
+  float vignette = 0.30f;
   boolean autoOrbit = false;
   boolean followUnit = false;
   boolean cinematicDrift = false;
