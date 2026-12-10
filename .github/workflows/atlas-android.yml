@@ -131,8 +131,8 @@ jobs:
           git config user.name "atlas-ci"
           git config user.email "actions@users.noreply.github.com"
           mkdir -p public/releases/atlas/proof
-          cp -v artifacts/atlas-apk/public/releases/atlas/*.apk public/releases/atlas/ || true
-          cp -v artifacts/atlas-apk/public/releases/atlas/*.sha256 public/releases/atlas/ || true
+          find artifacts -name '*.apk' -exec cp -v {} public/releases/atlas/ \;
+          find artifacts -name '*.sha256' -exec cp -v {} public/releases/atlas/ \;
           cp -v artifacts/atlas-emulator-proof/*.png public/releases/atlas/proof/ || true
           cp -v artifacts/atlas-emulator-proof/*.mp4 public/releases/atlas/proof/ || true
           cp -v artifacts/atlas-emulator-proof/*.txt public/releases/atlas/proof/ || true
