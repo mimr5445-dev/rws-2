@@ -17,6 +17,8 @@ final class Look {
   boolean post = true;        // filmic composite; off = raw scene blit
   float bloom = 0.75f;
   float vignette = 0.30f;
+  float specular = 1f;        // ocean sun glint weight
+  boolean matte = false;      // albedo only, for stage isolation
   boolean autoOrbit = false;
   boolean followUnit = false;
   boolean cinematicDrift = false;

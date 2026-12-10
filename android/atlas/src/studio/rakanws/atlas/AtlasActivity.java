@@ -154,6 +154,8 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
         case "nobloom": renderer.look.bloom = 0f; break;
         case "novig": renderer.look.vignette = 0f; break;
         case "nobump": renderer.look.bump = 0f; break;
+        case "nospec": renderer.look.specular = 0f; break;
+        case "matte": renderer.look.matte = true; break;
         case "nonight": renderer.look.night = 0f; break;
         case "noshadow": renderer.look.shadows = false; break;
         case "noborder": renderer.look.borders = false; break;

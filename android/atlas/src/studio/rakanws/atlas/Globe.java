@@ -26,7 +26,7 @@ final class Globe {
   private final int lineProgram;
 
   private final int uViewProj, uSunDir, uCamPos, uSunColor, uLightVP, uShadowOn;
-  private final int uBump, uNightMix, uAtmosphere, uTexel, uShadowTexel;
+  private final int uBump, uNightMix, uAtmosphere, uTexel, uShadowTexel, uMatte, uSpec;
   private final int uDay, uNightTex, uBumpTex, uWaterTex, uShadowTex;
   private final int uLineViewProj, uLineColor;
 
@@ -74,6 +74,8 @@ final class Globe {
     "uniform float uShadowOn;\n" +
     "uniform float uBump;\n" +
     "uniform float uNightMix;\n" +
+    "uniform float uMatte;\n" +
+    "uniform float uSpec;\n" +
     "uniform float uAtmosphere;\n" +
     "uniform float uTexel;\n" +
     "uniform float uShadowTexel;\n" +
@@ -110,7 +112,8 @@ final class Globe {
     "  float water = smoothstep(0.30, 0.72, texture(uWaterTex, vUv).r);\n" +
     "  float sh = shadowAt(vWorld);\n" +
     "  vec3 H = normalize(L + V);\n" +
-    "  float spec = pow(max(dot(Nb, H), 0.0), mix(20.0, 190.0, water)) * water;\n" +
+    "  if (uMatte > 0.5) { outColor = vec4(albedo, 1.0); return; }\n" +
+    "  float spec = pow(max(dot(Nb, H), 0.0), mix(20.0, 190.0, water)) * water * uSpec;\n" +
     "  float direct = smoothstep(-0.10, 0.20, dot(N, L));\n" +
     "  vec3 ambient = mix(vec3(0.014, 0.022, 0.040), vec3(0.24, 0.30, 0.42), 0.5 + 0.5 * N.y) * 0.60;\n" +
     "  vec3 color = albedo * (ambient + uSunColor * ndl * direct * sh);\n" +
@@ -146,6 +149,8 @@ final class Globe {
     uShadowOn = Gl.uniform(earthProgram, "uShadowOn");
     uBump = Gl.uniform(earthProgram, "uBump");
     uNightMix = Gl.uniform(earthProgram, "uNightMix");
+    uMatte = Gl.uniform(earthProgram, "uMatte");
+    uSpec = Gl.uniform(earthProgram, "uSpec");
     uAtmosphere = Gl.uniform(earthProgram, "uAtmosphere");
     uTexel = Gl.uniform(earthProgram, "uTexel");
     uShadowTexel = Gl.uniform(earthProgram, "uShadowTexel");
@@ -255,6 +260,8 @@ final class Globe {
     GLES30.glUniform1f(uShadowOn, look.shadows ? 1f : 0f);
     GLES30.glUniform1f(uBump, look.bump);
     GLES30.glUniform1f(uNightMix, look.night);
+    GLES30.glUniform1f(uMatte, look.matte ? 1f : 0f);
+    GLES30.glUniform1f(uSpec, look.specular);
     GLES30.glUniform1f(uAtmosphere, look.atmosphere);
     GLES30.glUniform1f(uTexel, 1f / 2048f);
     GLES30.glUniform1f(uShadowTexel, 1f / Shadow.SIZE);
