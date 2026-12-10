@@ -153,23 +153,31 @@ jobs:
         with:
           path: artifacts
       - name: Commit artifacts to the branch (owner downloads from the phone)
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+          set -x
+          trap 'echo "::error::publish failed at: [$BASH_COMMAND]"' ERR
           git config user.name "atlas-ci"
           git config user.email "actions@users.noreply.github.com"
           mkdir -p public/releases/atlas/proof
-          find artifacts -name '*.apk' -exec cp -v {} public/releases/atlas/ \;
-          find artifacts -name '*.sha256' -exec cp -v {} public/releases/atlas/ \;
-          cp -v artifacts/atlas-emulator-proof/*.png public/releases/atlas/proof/ || true
-          cp -v artifacts/atlas-emulator-proof/*.mp4 public/releases/atlas/proof/ || true
-          cp -v artifacts/atlas-emulator-proof/*.txt public/releases/atlas/proof/ || true
+          if [ -d artifacts ]; then
+            for f in $(find artifacts -name '*.apk' -o -name '*.sha256'); do
+              cp -v "$f" public/releases/atlas/
+            done
+            for f in artifacts/atlas-emulator-proof/*; do
+              [ -e "$f" ] && cp -v "$f" public/releases/atlas/proof/
+            done
+          else
+            echo "::warning::no artifacts directory in the publish job"
+          fi
           git add -f public/releases/atlas
           if git diff --cached --quiet; then
             echo "no changes to publish"
-          else
-            git commit -m "ci(atlas): publish APK + emulator evidence [skip ci]"
-            # the branch may have moved while the emulator was booting
-            git fetch origin "$GITHUB_REF_NAME"
-            git rebase "origin/$GITHUB_REF_NAME"
-            git push
+            exit 0
           fi
+          git commit -m "ci(atlas): publish APK + emulator evidence [skip ci]"
+          git fetch origin "$BRANCH"
+          git rebase "origin/$BRANCH"
+          git push origin "HEAD:refs/heads/$BRANCH"
