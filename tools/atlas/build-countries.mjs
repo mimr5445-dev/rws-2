@@ -84,6 +84,18 @@ const AR = {
   Moldova: "مولدوفا", Kosovo: "كوسوفو", Cyprus: "قبرص", Malta: "مالطا",
 };
 
+if (!fs.existsSync(src)) {
+  console.error(
+    "missing tools/atlas/data/countries.geojson\n" +
+    "  fetch it once (14.6 MB, Natural Earth 10m admin-0 via datasets/geo-countries):\n" +
+    "  curl -L https://codeload.github.com/datasets/geo-countries/tar.gz/refs/heads/main -o /tmp/gc.tgz\n" +
+    "  tar xzf /tmp/gc.tgz -C /tmp geo-countries-main/data/countries.geojson\n" +
+    "  cp /tmp/geo-countries-main/data/countries.geojson tools/atlas/data/\n" +
+    "The derived android/atlas/assets/countries.bin is committed, so the app builds without this step."
+  );
+  process.exit(1);
+}
+
 const raw = JSON.parse(fs.readFileSync(src, "utf8"));
 
 /** Perpendicular distance, with longitude compressed by cos(lat) so that

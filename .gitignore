@@ -14,3 +14,7 @@ android/build/
 playwright-report/
 test-results/
 next-env.d.ts
+
+# ATLAS source dataset (14 MB). The derived android/atlas/assets/countries.bin is committed;
+# tools/atlas/build-countries.mjs documents how to fetch this file when regenerating.
+tools/atlas/data/countries.geojson
