@@ -1,35 +1,93 @@
 --------- beginning of main
-12-10 02:32:26.091  2479  2551 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
-12-10 02:32:26.801  2479  2551 I ATLAS   : offscreen target: RGBA16F
-12-10 02:32:26.831  2479  2551 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
-12-10 02:32:26.959  2479  2551 I ATLAS   : countries: 224 · rings 1827 · points 68739
-12-10 02:32:27.033  2479  2551 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:32:27.168  2479  2551 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:32:27.324  2479  2551 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:32:27.364  2479  2551 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
-12-10 02:32:27.384  2479  2551 I ATLAS   : post targets 1080x2138 bloom 270x534
-12-10 02:32:27.384  2479  2551 I ATLAS   : surface 1080x2138 density 440
-12-10 02:33:08.894  3390  3444 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
-12-10 02:33:09.939  3390  3444 I ATLAS   : offscreen target: RGBA16F
-12-10 02:33:09.970  3390  3444 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
-12-10 02:33:10.281  3390  3444 I ATLAS   : countries: 224 · rings 1827 · points 68739
-12-10 02:33:10.652  3390  3444 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:33:10.890  3390  3444 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:33:11.163  3390  3444 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:33:11.213  3390  3444 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
-12-10 02:33:11.233  3390  3444 I ATLAS   : post targets 1080x2138 bloom 270x534
-12-10 02:33:11.233  3390  3444 I ATLAS   : surface 1080x2138 density 440
-12-10 02:33:43.329  3390  3444 I ATLAS   : post targets 720x1358 bloom 180x339
-12-10 02:33:43.335  3390  3444 I ATLAS   : surface 720x1358 density 440
-12-10 02:33:44.959  3390  3444 I ATLAS   : post targets 720x1424 bloom 180x356
-12-10 02:33:44.959  3390  3444 I ATLAS   : surface 720x1424 density 320
-12-10 02:34:27.267  3390  3444 I ATLAS   : post targets 720x1376 bloom 180x344
-12-10 02:34:27.267  3390  3444 I ATLAS   : surface 720x1376 density 320
-12-10 02:34:27.863  3390  3444 I ATLAS   : post targets 720x1421 bloom 180x355
-12-10 02:34:27.863  3390  3444 I ATLAS   : surface 720x1421 density 320
-12-10 02:34:32.619  3390  3444 I ATLAS   : post targets 2340x941 bloom 585x235
-12-10 02:34:32.619  3390  3444 I ATLAS   : surface 2340x941 density 320
-12-10 02:34:35.247  3390  3444 I ATLAS   : post targets 2340x989 bloom 585x247
-12-10 02:34:35.247  3390  3444 I ATLAS   : surface 2340x989 density 440
-12-10 02:34:51.877  3390  3444 I ATLAS   : post targets 1080x2204 bloom 270x551
-12-10 02:34:51.877  3390  3444 I ATLAS   : surface 1080x2204 density 440
+12-10 02:40:10.596  3159  3187 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-10 02:40:10.824  3159  3187 I ATLAS   : offscreen target: RGBA16F
+12-10 02:40:10.833  3159  3187 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
+12-10 02:40:11.759  3159  3187 I ATLAS   : countries: 224 · rings 1827 · points 68739
+12-10 02:40:12.003  3159  3187 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:40:12.187  3159  3187 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:40:12.443  3159  3187 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:40:12.530  3159  3187 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
+12-10 02:40:12.626  3159  3187 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 02:40:12.627  3159  3187 I ATLAS   : surface 1080x2138 density 440
+12-10 02:40:16.061  3159  3424 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-10 02:40:16.516  3159  3424 I ATLAS   : offscreen target: RGBA16F
+12-10 02:40:16.534  3159  3424 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
+12-10 02:40:16.750  3159  3424 I ATLAS   : countries: 224 · rings 1827 · points 68739
+12-10 02:40:16.948  3159  3424 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:40:17.277  3159  3424 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:40:17.603  3159  3424 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:40:17.696  3159  3424 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
+12-10 02:40:17.716  3159  3424 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 02:40:17.717  3159  3424 I ATLAS   : surface 1080x2138 density 440
+12-10 02:41:28.861  3993  3993 I ATLAS   : debug flags: orbit
+12-10 02:41:29.645  3993  4013 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-10 02:41:30.679  3993  4013 I ATLAS   : offscreen target: RGBA16F
+12-10 02:41:30.696  3993  4013 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
+12-10 02:41:31.425  3993  4013 I ATLAS   : countries: 224 · rings 1827 · points 68739
+12-10 02:41:31.533  3993  4013 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:41:31.713  3993  4013 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:41:32.004  3993  4013 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:41:32.078  3993  4013 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
+12-10 02:41:32.119  3993  4013 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 02:41:32.119  3993  4013 I ATLAS   : surface 1080x2138 density 440
+12-10 02:42:21.338  4536  4557 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-10 02:42:21.352  4536  4557 I ATLAS   : offscreen target: RGBA16F
+12-10 02:42:21.410  4536  4557 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
+12-10 02:42:22.133  4536  4557 I ATLAS   : countries: 224 · rings 1827 · points 68739
+12-10 02:42:22.475  4536  4557 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:42:22.779  4536  4557 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:42:23.187  4536  4557 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:42:23.223  4536  4557 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
+12-10 02:42:23.238  4536  4557 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 02:42:23.238  4536  4557 I ATLAS   : surface 1080x2138 density 440
+12-10 02:43:24.299  4536  4557 I ATLAS   : post targets 720x1358 bloom 180x339
+12-10 02:43:24.299  4536  4557 I ATLAS   : surface 720x1358 density 440
+12-10 02:43:30.799  4536  4557 I ATLAS   : post targets 720x1424 bloom 180x356
+12-10 02:43:30.800  4536  4557 I ATLAS   : surface 720x1424 density 320
+--------- beginning of crash
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: FATAL EXCEPTION: main
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: Process: com.google.android.dialer, PID: 1476
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: java.lang.RuntimeException: java.lang.RuntimeException: android.os.DeadObjectException
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.app.job.JobServiceEngine$JobHandler.handleMessage(JobServiceEngine.java:109)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: Caused by: java.lang.RuntimeException: android.os.DeadObjectException
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.telephony.TelephonyManager$1.recompute(TelephonyManager.java:395)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.telephony.TelephonyManager$1.recompute(TelephonyManager.java:385)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.app.PropertyInvalidatedCache.query(PropertyInvalidatedCache.java:999)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.telephony.TelephonyManager.getSubscriptionId(TelephonyManager.java:11960)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.telephony.TelephonyManager.createForPhoneAccountHandle(TelephonyManager.java:661)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at mdm.<init>(PG:3)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at com.android.voicemail.impl.ActivationTask.q(Unknown Source:4)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at com.android.voicemail.impl.ActivationTask.b(PG:5)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at mij.a(PG:6)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at mif.b(PG:2)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at com.android.voicemail.impl.scheduling.TaskSchedulerJobService.onStartJob(PG:12)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.app.job.JobService$1.onStartJob(JobService.java:68)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.app.job.JobServiceEngine$JobHandler.handleMessage(JobServiceEngine.java:105)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	... 7 more
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: Caused by: android.os.DeadObjectException
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at com.android.internal.telephony.ITelephony$Stub$Proxy.getSubIdForPhoneAccountHandle(ITelephony.java:10866)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	at android.telephony.TelephonyManager$1.recompute(TelephonyManager.java:391)
+12-10 02:43:39.061  1476  1476 E AndroidRuntime: 	... 19 more
+12-10 02:43:44.936  4536  4557 I ATLAS   : post targets 720x1469 bloom 180x367
+12-10 02:43:44.936  4536  4557 I ATLAS   : surface 720x1469 density 320
+12-10 02:43:48.221  4536  4557 I ATLAS   : post targets 720x1421 bloom 180x355
+12-10 02:43:48.222  4536  4557 I ATLAS   : surface 720x1421 density 320
+12-10 02:44:22.012  4536  4557 I ATLAS   : post targets 2340x941 bloom 585x235
+12-10 02:44:22.013  4536  4557 I ATLAS   : surface 2340x941 density 320
+12-10 02:44:25.948  4536  4557 I ATLAS   : post targets 2340x989 bloom 585x247
+12-10 02:44:25.948  4536  4557 I ATLAS   : surface 2340x989 density 440
+12-10 02:44:36.048  4536  4557 I ATLAS   : post targets 2340x1014 bloom 585x253
+12-10 02:44:36.049  4536  4557 I ATLAS   : surface 2340x1014 density 440
+12-10 02:44:37.533  4536  4557 I ATLAS   : post targets 2340x948 bloom 585x237
+12-10 02:44:37.533  4536  4557 I ATLAS   : surface 2340x948 density 440
+12-10 02:45:02.894  4536  4557 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 02:45:02.894  4536  4557 I ATLAS   : surface 1080x2138 density 440
