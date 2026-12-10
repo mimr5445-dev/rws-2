@@ -82,67 +82,48 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             set -x
-            CUR=boot
-            trap 'code=$?; if [ $code -ne 0 ]; then echo "::error::capture script failed at [$CUR] exit $code"; adb logcat -d -t 200 2>/dev/null | tail -40 || true; fi' EXIT
-            try () { "$@" || echo "::warning::command failed: $*"; }
-
-            CUR=install
+            adb shell wm size
+            adb shell wm density
             adb install -r artifacts/*.apk
-            shot () {
-              name=$1; shift
-              CUR=shot:$name
-              try adb shell am force-stop studio.rakanws.atlas
-              try adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity "$@"
-              sleep 13
-              adb exec-out screencap -p > "$name" || echo "::warning::screencap failed for $name"
-            }
+            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true
+            sleep 22
+            adb exec-out screencap -p > shot-01-portrait-1080.png
 
-            # --- stage isolation pass: identical pose, one rendering stage off at a time
-            CUR=diag-setup
-            adb shell wm size 720x1560
-            adb shell wm density 320
-            sleep 8
-            shot dbg-0-baseline.png --ez t 10 --es dbg static
-            shot dbg-1-nopost.png   --ez t 10 --es dbg static,nopost
-            shot dbg-2-nobump.png   --ez t 10 --es dbg static,nobump
-            shot dbg-3-noshadow.png --ez t 10 --es dbg static,noshadow
-            shot dbg-4-nonight.png  --ez t 10 --es dbg static,nonight
-            shot dbg-5-nomarker.png --ez t 10 --es dbg static,nomarker
-
-            # --- deliverables
-            CUR=deliverables
-            adb shell wm size reset
-            adb shell wm density reset
+            adb shell input swipe 540 2105 540 1400 450
             sleep 6
-            shot shot-01-portrait-1080.png --ez demo true
-            shot shot-02-panels.png --ez demo true --ei tab 1
+            adb exec-out screencap -p > shot-02-panels.png
+            adb shell input swipe 540 1500 540 2230 350
+            sleep 4
 
             adb shell wm size 720x1560
             adb shell wm density 320
             sleep 8
-            shot shot-03-720p.png --ez demo true
-
-            CUR=video
+            adb exec-out screencap -p > shot-03-720p.png
             adb shell screenrecord --time-limit 20 --bit-rate 6000000 /sdcard/atlas-demo.mp4 &
-            sleep 4
-            adb shell input tap 360 780 || true
-            sleep 20
+            sleep 8
+            adb shell input tap 360 780
+            sleep 12
             adb pull /sdcard/atlas-demo.mp4 atlas-demo.mp4 || true
 
-            CUR=landscape
             adb shell wm size 2340x1080
             adb shell wm density 440
             sleep 10
-            adb exec-out screencap -p > shot-04-landscape.png || true
+            adb exec-out screencap -p > shot-04-landscape.png
             adb shell wm size reset
             adb shell wm density reset
             sleep 8
-            adb exec-out screencap -p > shot-05-portrait-restored.png || true
+            adb exec-out screencap -p > shot-05-portrait-restored.png
+            adb shell am force-stop studio.rakanws.atlas
+            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez t 10 --es dbg static,noshadow
+            sleep 14
+            adb exec-out screencap -p > dbg-3-noshadow.png
+            adb shell am force-stop studio.rakanws.atlas
+            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez t 10 --es dbg static
+            sleep 14
+            adb exec-out screencap -p > dbg-0-baseline.png
             adb shell wm size
-            adb shell wm density
-            CUR=done
             adb logcat -d -s ATLAS:* AndroidRuntime:E > logcat-atlas.txt || true
-            wc -l logcat-atlas.txt || true
+            cat logcat-atlas.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -153,9 +134,60 @@ jobs:
             atlas-demo.mp4
             logcat-atlas.txt
 
+  probe:
+    name: Emulator probe (minimal script)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: atlas-apk
+          path: artifacts
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Boot emulator, install, drive with touch, capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -x
+            echo "::notice::probe: script started"
+            adb devices
+            adb shell getprop ro.build.version.sdk
+            echo "::notice::probe: device answered"
+            f () { echo "::notice::probe: function ok"; }
+            f
+            try () { "$@" || echo "::warning::probe: wrapped command failed: $*"; }
+            try adb shell echo hello-from-probe
+            trap 'echo "::notice::probe: trap ran"' EXIT
+            adb exec-out screencap -p > probe-home.png
+            echo "::notice::probe: screencap ok"
+            sleep 2
+            echo "::notice::probe: finished"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-probe
+          path: |
+            probe-*.png
+
   publish:
     name: Publish APK + runtime evidence
-    needs: [build, emulator]
+    needs: [build, emulator, probe]
     if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
