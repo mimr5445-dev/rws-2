@@ -115,7 +115,8 @@ final class Globe {
     "  vec3 H = normalize(L + V);\n" +
     "  if (uMatte > 0.5) { outColor = vec4(albedo, 1.0); return; }\n" +
     "  float gloss = mix(24.0, 120.0, water);\n" +
-    "  float spec = pow(max(dot(Nb, H), 0.0), gloss) * water * uSpec;\n" +
+    "  vec3 Nspec = mix(N, Nb, 1.0 - water);\n" +
+    "  float spec = pow(max(dot(Nspec, H), 0.0), gloss) * water * uSpec;\n" +
     "  spec *= smoothstep(0.10, 0.55, dot(N, V));\n" +
     "  float direct = smoothstep(-0.10, 0.20, dot(N, L));\n" +
     "  vec3 ambient = mix(vec3(0.014, 0.022, 0.040), vec3(0.24, 0.30, 0.42), 0.5 + 0.5 * N.y) * 0.60;\n" +

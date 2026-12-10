@@ -165,8 +165,8 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
           renderer.look.cinematicDrift = false;
           renderer.look.followUnit = false;
           renderer.look.autoOrbit = false;
-          renderer.camera.altitude = 1.5f;
-          renderer.camera.tilt = 38f;
+          renderer.camera.altitude = 2.2f;
+          renderer.camera.tilt = 28f;
           break;
         case "static":
           renderer.look.followUnit = true;
