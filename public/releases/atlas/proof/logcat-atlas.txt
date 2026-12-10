@@ -1,0 +1,316 @@
+--------- beginning of main
+12-10 01:06:52.241  2576  2684 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-10 01:06:53.145  2576  2684 I ATLAS   : offscreen target: RGBA16F
+12-10 01:06:53.147  2576  2684 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
+12-10 01:06:53.271  2576  2684 I ATLAS   : countries: 224 · rings 1827 · points 68739
+12-10 01:06:53.434  2576  2684 I ATLAS   : texture earth_day.jpg 2048x1024
+12-10 01:06:53.627  2576  2684 I ATLAS   : texture earth_night.jpg 2048x1024
+12-10 01:06:53.916  2576  2684 E ATLAS   : init failed
+12-10 01:06:53.916  2576  2684 E ATLAS   : java.lang.IllegalArgumentException: invalid Bitmap format
+12-10 01:06:53.916  2576  2684 E ATLAS   : 	at android.opengl.GLUtils.texImage2D(GLUtils.java:107)
+12-10 01:06:53.916  2576  2684 E ATLAS   : 	at studio.rakanws.atlas.Gl.loadTexture(Gl.java:87)
+12-10 01:06:53.916  2576  2684 E ATLAS   : 	at studio.rakanws.atlas.Globe.<init>(Globe.java:162)
+12-10 01:06:53.916  2576  2684 E ATLAS   : 	at studio.rakanws.atlas.AtlasRenderer.onSurfaceCreated(AtlasRenderer.java:114)
+12-10 01:06:53.916  2576  2684 E ATLAS   : 	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1541)
+12-10 01:06:53.916  2576  2684 E ATLAS   : 	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+12-10 01:06:53.927  2576  2684 I ATLAS   : post targets 1080x2208 bloom 270x552
+12-10 01:06:53.927  2576  2684 I ATLAS   : surface 1080x2208 density 440
+12-10 01:06:54.171  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:54.328  2576  2846 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-10 01:06:54.366  2576  2846 I ATLAS   : offscreen target: RGBA16F
+12-10 01:06:54.374  2576  2846 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
+12-10 01:06:54.453  2576  2846 I ATLAS   : countries: 224 · rings 1827 · points 68739
+12-10 01:06:54.552  2576  2846 I ATLAS   : texture earth_day.jpg 2048x1024
+12-10 01:06:54.717  2576  2846 I ATLAS   : texture earth_night.jpg 2048x1024
+12-10 01:06:55.352  2576  2846 E ATLAS   : init failed
+12-10 01:06:55.352  2576  2846 E ATLAS   : java.lang.IllegalArgumentException: invalid Bitmap format
+12-10 01:06:55.352  2576  2846 E ATLAS   : 	at android.opengl.GLUtils.texImage2D(GLUtils.java:107)
+12-10 01:06:55.352  2576  2846 E ATLAS   : 	at studio.rakanws.atlas.Gl.loadTexture(Gl.java:87)
+12-10 01:06:55.352  2576  2846 E ATLAS   : 	at studio.rakanws.atlas.Globe.<init>(Globe.java:162)
+12-10 01:06:55.352  2576  2846 E ATLAS   : 	at studio.rakanws.atlas.AtlasRenderer.onSurfaceCreated(AtlasRenderer.java:114)
+12-10 01:06:55.352  2576  2846 E ATLAS   : 	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1541)
+12-10 01:06:55.352  2576  2846 E ATLAS   : 	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+12-10 01:06:55.364  2576  2846 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 01:06:55.364  2576  2846 I ATLAS   : surface 1080x2138 density 440
+12-10 01:06:55.364  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:55.660  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:55.996  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:57.401  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:57.402  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:57.409  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:57.409  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:57.603  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:57.867  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:58.133  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:58.418  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:58.670  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:58.944  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:59.237  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:59.464  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:06:59.733  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:00.012  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:00.289  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:00.544  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:00.828  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:01.085  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:01.407  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:01.876  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:02.161  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:02.419  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:02.694  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:02.984  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:03.272  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:03.568  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:03.864  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:04.123  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:04.452  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:04.716  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:04.998  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:05.271  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:05.578  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:05.855  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:06.127  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:06.388  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:06.645  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:06.923  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:07.216  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:07.470  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:07.734  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:08.017  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:08.296  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:08.551  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:08.815  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:09.137  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:09.436  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:09.721  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:09.961  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:10.265  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:10.585  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:10.867  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:11.145  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:11.422  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:11.679  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:12.014  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:12.330  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:12.603  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:12.876  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:13.149  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:13.401  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:13.685  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:13.967  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:14.225  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:14.527  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:14.801  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:15.133  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:15.414  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:15.699  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:16.001  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:16.253  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:16.516  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:16.785  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:17.058  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:17.316  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:17.598  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:17.866  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:18.119  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:18.412  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:18.662  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:18.981  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:19.230  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:19.512  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:19.773  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:20.025  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:20.304  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:20.587  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:20.897  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:21.173  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:21.480  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:21.739  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:22.047  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:22.312  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:22.567  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:22.823  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:23.075  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:23.356  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:23.668  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:23.942  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:24.266  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:24.580  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:24.860  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:25.095  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:25.347  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:25.642  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:25.988  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:26.324  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:26.646  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:26.909  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:27.183  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:27.490  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:27.781  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:28.105  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:28.313  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:28.619  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:28.961  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:29.256  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:29.551  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:29.815  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:30.157  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:30.337  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:30.621  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:30.869  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:31.137  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:31.445  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:31.735  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:31.998  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:32.285  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:32.549  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:32.848  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:33.158  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:33.419  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:33.681  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:33.964  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:34.247  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:34.503  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:34.781  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:35.071  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:35.392  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:35.693  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:35.976  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:36.307  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:36.573  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:36.855  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:37.105  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:37.363  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:37.628  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:37.939  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:38.235  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:38.537  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:38.874  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:39.174  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:39.465  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:39.719  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:40.005  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:40.261  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:40.518  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:40.810  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:41.073  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:41.367  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:41.626  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:41.925  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:42.156  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:42.432  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:42.694  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:42.993  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:43.252  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:43.578  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:43.833  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:44.123  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:44.409  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:44.718  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:44.977  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:45.257  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:45.591  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:45.779  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:46.074  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:46.353  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:46.629  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:46.914  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:47.165  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:47.481  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:47.739  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:47.993  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:48.284  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:48.573  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:48.872  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:49.135  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:49.436  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:49.688  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:49.997  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:50.262  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:50.518  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:50.776  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:51.027  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:51.328  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:51.588  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:51.843  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:52.118  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:52.379  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:52.656  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:52.919  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:53.217  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:53.490  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:53.756  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:54.057  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:54.337  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:54.632  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:54.926  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:55.228  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:55.525  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:55.813  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:56.063  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:56.458  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:56.716  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:56.969  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:57.277  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:57.533  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:57.786  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:58.057  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:58.509  2576  2846 I ATLAS   : post targets 2204x948 bloom 551x237
+12-10 01:07:58.509  2576  2846 I ATLAS   : surface 2204x948 density 440
+12-10 01:07:58.595  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:58.652  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:59.090  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:59.355  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:59.661  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:07:59.912  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:00.209  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:00.482  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:00.794  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:01.066  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:01.349  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:01.632  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:01.902  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:02.277  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:02.539  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:02.842  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:03.102  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:03.360  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:03.645  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:03.919  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:04.177  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:04.431  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:04.696  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:04.975  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:05.303  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:05.570  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:05.845  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:06.107  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:06.396  2576  2846 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 01:08:06.396  2576  2846 I ATLAS   : surface 1080x2138 density 440
+12-10 01:08:06.921  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:06.922  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:06.992  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:07.317  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:07.579  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:07.851  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:08.139  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:08.397  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:08.654  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:08.932  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:09.206  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:09.485  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:09.747  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:10.005  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:10.310  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:10.574  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:10.837  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:11.108  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:11.406  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:11.644  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:11.995  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:12.246  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:12.526  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:12.814  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:13.080  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:13.355  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
+12-10 01:08:13.622  2576  2576 E ATLAS   : IllegalArgumentException: invalid Bitmap format
