@@ -91,6 +91,12 @@ jobs:
             sleep 24
             adb exec-out screencap -p > shot-01-portrait-1080.png
 
+            # 1b. orbital framing: whole planet, terminator and atmosphere
+            adb shell am force-stop studio.rakanws.atlas
+            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg orbit --ei tab 0
+            sleep 16
+            adb exec-out screencap -p > shot-06-orbit.png
+
             # 2. property panel open (same demo, unit tab)
             adb shell am force-stop studio.rakanws.atlas
             adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true --ei tab 1

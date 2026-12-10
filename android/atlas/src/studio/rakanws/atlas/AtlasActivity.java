@@ -161,6 +161,13 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
         case "noshadow": renderer.look.shadows = false; break;
         case "noborder": renderer.look.borders = false; break;
         case "nomarker": if (renderer.units != null) renderer.units.showMarker = false; break;
+        case "orbit":
+          renderer.look.cinematicDrift = false;
+          renderer.look.followUnit = false;
+          renderer.look.autoOrbit = false;
+          renderer.camera.altitude = 1.5f;
+          renderer.camera.tilt = 38f;
+          break;
         case "static":
           renderer.look.followUnit = true;
           renderer.look.cinematicDrift = false;

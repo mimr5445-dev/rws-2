@@ -25,7 +25,7 @@
 | الحفظ | `atlas-project.json` في `filesDir`، حفظ تلقائي عند الإغلاق، استرجاع عند الفتح |
 | الواجهة | ورقة سفلية بثلاث حالات سحب، أربعة تبويبات، شريط زمني دائم، دعم عمودي/أفقي |
 
-الحزمة الناتجة: **`public/releases/atlas/AtlasStudio-0.1.0-preview.apk`** (~7 MB) مع
+الحزمة الناتجة: **`public/releases/atlas/AtlasStudio-0.1.0-preview.apk`** (~3.5 MB) مع
 ملف `.sha256`.
 
 ---
@@ -103,9 +103,34 @@ node tools/atlas/build-icon.mjs        # أيقونة التطبيق
 | عودة للعمودي | `public/releases/atlas/proof/shot-05-portrait-restored.png` |
 | تسجيل شاشة (المحاكي) | `public/releases/atlas/proof/atlas-demo.mp4` |
 | سجل المحرك | `public/releases/atlas/proof/logcat-atlas.txt` |
+| عزل المرحلة: المشهد كما هو | `public/releases/atlas/proof/dbg-0-base.png` |
+| عزل المرحلة: بلا لمعان سطح الماء | `public/releases/atlas/proof/dbg-2-nospec.png` |
+
+### ٥.١ كيف عُزل عيب بصري بالدليل لا بالتخمين
+
+ظهرت بقع مستطيلة في ماء خليج عدن. بدل تخمين السبب، أُضيف مفتاح تشخيص إلى التطبيق
+يُمرَّر عبر `am start`، ثم صُوِّر **المشهد نفسه** ست مرات، كل مرة بمرحلة معطّلة:
+
+```bash
+adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static
+adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,matte
+adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,nospec
+adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,nobump
+adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,nonight
+adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,nopost
+```
+
+`matte` يعرض الألبيدو فقط، `nospec` يطفئ لمعان الماء، `nopost` يتخطى المعالجة اللاحقة.
+النتيجة: البقع اختفت مع `nospec` فقط ⇒ العيب في حد اللمعان، لا في الصورة ولا في الظل.
+المفاتيح المتاحة أيضًا: `nobump`, `nonight`, `noshadow`, `noborder`, `novig`,
+`nobloom`, `nomarker`, `static`، ومفتاح `--ei tab 1` لفتح لوحة الوحدة مباشرة في اللقطات.
 
 > ملاحظة صريحة: الأدلة من **محاكي Android** (Pixel 5، 1080×2340) وليس من هاتف مادي.
 > الأداء المقاس على المحاكي لا يمثل هاتفًا حقيقيًا، وقياس الجهاز المادي بند مفتوح.
+>
+> سرعة الإطارات في اللقطات (٢–٣) سببها أن المحاكي يرسم بـ**SwiftShader**، أي معالج
+> رسوميات برمجي على CPU. لا يوجد قياس على GPU حقيقي بعد، فلا يُستشهد بهذا الرقم
+> كأداء للتطبيق على هاتف.
 
 ---
 
