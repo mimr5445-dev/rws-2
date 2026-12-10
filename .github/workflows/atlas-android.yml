@@ -26,16 +26,19 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Install pinned platform and build tools
+      - name: Resolve Android SDK
         run: |
-          # The ubuntu-latest image ships an Android SDK; pin the packages we build against.
-          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
-          ls "$ANDROID_HOME" || true
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "::notice title=SDK::sdk=$SDK platforms=$(ls "$SDK/platforms" 2>/dev/null | tr '\n' ',') buildtools=$(ls "$SDK/build-tools" 2>/dev/null | tr '\n' ',')"
+          if [ ! -f "$SDK/platforms/android-35/android.jar" ]; then
+            if ! out=$( (yes | sdkmanager --licenses > /dev/null 2>&1; sdkmanager "platforms;android-35" "build-tools;35.0.0") 2>&1 ); then
+              echo "::error title=sdkmanager::$(printf '%s' "$out" | tail -c 600 | tr '\n' '|' | sed 's/%/%25/g')"
+              exit 1
+            fi
+          fi
+          ls "$SDK/platforms" "$SDK/build-tools"
       - name: Compile, align, sign, verify
         run: |
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
