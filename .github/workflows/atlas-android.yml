@@ -14,7 +14,7 @@ on:
       - ".github/workflows/atlas-android.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -88,7 +88,7 @@ jobs:
             adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true
             sleep 15
             adb exec-out screencap -p > shot-01-portrait.png
-            adb shell screenrecord --time-limit 18 --bit-rate 6000000 /sdcard/atlas-demo.mp4 &
+            adb shell screenrecord --time-limit 16 --bit-rate 4000000 /sdcard/atlas-demo.mp4 &
             sleep 6
             adb shell input swipe 540 1250 900 1000 350
             sleep 2
@@ -115,3 +115,31 @@ jobs:
             shot-*.png
             atlas-demo.mp4
             logcat-atlas.txt
+
+  publish:
+    name: Publish APK + runtime evidence
+    needs: [build, emulator]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Commit artifacts to the branch (owner downloads from the phone)
+        run: |
+          set -euo pipefail
+          git config user.name "atlas-ci"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p public/releases/atlas/proof
+          cp -v artifacts/atlas-apk/public/releases/atlas/*.apk public/releases/atlas/ || true
+          cp -v artifacts/atlas-apk/public/releases/atlas/*.sha256 public/releases/atlas/ || true
+          cp -v artifacts/atlas-emulator-proof/*.png public/releases/atlas/proof/ || true
+          cp -v artifacts/atlas-emulator-proof/*.mp4 public/releases/atlas/proof/ || true
+          cp -v artifacts/atlas-emulator-proof/*.txt public/releases/atlas/proof/ || true
+          git add -f public/releases/atlas
+          if git diff --cached --quiet; then
+            echo "no changes to publish"
+          else
+            git commit -m "ci(atlas): publish APK + emulator evidence [skip ci]"
+            git push
+          fi

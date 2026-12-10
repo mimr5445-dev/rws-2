@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أطلس · نموذج المحرك ٠.١</title>
+<style>
+  :root { --bg:#060a11; --panel:#111a26; --edge:#243349; --text:#e9eef7; --muted:#8b98ad; --gold:#e6b163; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family: system-ui, "Segoe UI", "Noto Naskh Arabic", sans-serif; line-height:1.7; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 16px 64px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--edge); border-radius: 16px;
+          padding: 16px; margin-bottom: 14px; }
+  .btn { display:block; text-align:center; background: var(--gold); color:#0b1018;
+         font-weight: 700; text-decoration:none; padding: 16px; border-radius: 12px;
+         font-size: 1.05rem; }
+  .btn.secondary { background: transparent; color: var(--text); border:1px solid var(--edge); }
+  .meta { color: var(--muted); font-size: .78rem; word-break: break-all; margin-top: 10px; }
+  h2 { font-size: 1rem; color: var(--gold); margin: 22px 0 8px; }
+  video, img { width: 100%; border-radius: 12px; border: 1px solid var(--edge); display:block; margin-bottom: 10px; }
+  ol, ul { padding-inline-start: 20px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  code { background:#0b1320; padding: 2px 6px; border-radius: 6px; font-size: .85em; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ok { color:#7fd6a2; } .no { color:#ff9b9b; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:.85rem;
+         border-bottom:1px dashed var(--edge); padding:6px 0; }
+  .row span:last-child { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>أطلس · استوديو جغرافي سينمائي</h1>
+  <div class="sub">نموذج المرحلة ٠ — كرة أرضية حقيقية داخل محرك OpenGL ES 3.0 على Android</div>
+
+  <div class="card">
+    <a class="btn" href="AtlasStudio-0.1.0-preview.apk" download>تنزيل التطبيق (APK)</a>
+    <a class="btn secondary" href="proof/atlas-demo.mp4" style="margin-top:10px">مشاهدة فيديو التشغيل</a>
+    <div class="meta" id="meta">الحزمة موقّعة بمفتاح معاينة، تعمل على Android 8+، بلا إذن إنترنت.</div>
+  </div>
+
+  <h2>ما يفعله التطبيق</h2>
+  <div class="card">
+    <ul>
+      <li>كرة أرضية بـ 36 864 مثلثًا، صور سطح وأضواء ليلية وإغاثة تضاريس.</li>
+      <li>حدود 224 دولة من Natural Earth — يمكن لمس أي دولة لتحديدها.</li>
+      <li>دبابة glTF 2.0 (1 352 مثلثًا) تسير على مسار دائرة عظمى ببرج دوّار وظل حقيقي.</li>
+      <li>كاميرا بإصبع واحد للتدوير، إصبعين للتقريب، وخط زمني دقيق.</li>
+      <li>واجهة هاتف: ورقة سفلية قابلة للسحب، شريط زمني دائم، عمودي وأفقي.</li>
+    </ul>
+  </div>
+
+  <h2>دليل التشغيل الفعلي (محاكي Pixel 5 — 1080×2340)</h2>
+  <div class="card">
+    <video src="proof/atlas-demo.mp4" controls playsinline preload="metadata"></video>
+    <div class="grid">
+      <img src="proof/shot-01-portrait.png" alt="لقطة عمودية">
+      <img src="proof/shot-04-landscape.png" alt="لقطة أفقية">
+      <img src="proof/shot-02-orbit.png" alt="بعد سحب الكاميرا">
+      <img src="proof/shot-03-tap.png" alt="بعد لمس الكرة">
+    </div>
+  </div>
+
+  <h2>إثبات أنه محرك لا صفحة ويب</h2>
+  <div class="card">
+    <div class="row"><span>إذن الإنترنت في البيان</span><span class="ok">غير موجود</span></div>
+    <div class="row"><span>ملفات HTML/JS/CSS داخل APK</span><span class="ok">لا شيء</span></div>
+    <div class="row"><span>ذكر WebView داخل classes.dex</span><span class="ok">لا شيء</span></div>
+    <div class="row"><span>الرسم</span><span>OpenGL ES 3.0 · GLSL ES 3.00</span></div>
+    <div class="row"><span>معرّف OpenGL</span><span id="gl">يظهر داخل التطبيق في الشريط العلوي</span></div>
+  </div>
+
+  <h2>التثبيت</h2>
+  <div class="card">
+    <ol>
+      <li>نزّل ملف APK من الزر أعلاه على هاتف Android.</li>
+      <li>افتح الملف، واسمح بالتثبيت من هذا المصدر إن سألك النظام.</li>
+      <li>افتح «أطلس»، ثم جرّب: اسحب الكرة، قرّب بإصبعين، المس دولة، شغّل الخط الزمني.</li>
+    </ol>
+  </div>
+
+  <h2>الحساب والتوقيع</h2>
+  <div class="card">
+    <div class="meta" id="sha">sha256: يُقرأ من ملف .sha256 المجاور</div>
+    <div class="meta">سجل المحرك: <a href="proof/logcat-atlas.txt" style="color:#e6b163">proof/logcat-atlas.txt</a></div>
+    <div class="meta">الدراسة الهندسية ودليل التشغيل داخل المستودع في <code>docs/atlas/</code>.</div>
+  </div>
+</div>
+<script>
+  fetch('AtlasStudio-0.1.0-preview.apk', { method: 'HEAD' })
+    .then(r => {
+      const len = r.headers.get('content-length');
+      if (len) document.getElementById('meta').textContent =
+        'الحجم ' + (Number(len) / 1048576).toFixed(1) + ' MB · موقّع بمفتاح معاينة · Android 8+ · بلا إذن إنترنت.';
+    })
+    .catch(() => {});
+  fetch('AtlasStudio-0.1.0-preview.apk.sha256')
+    .then(r => r.text())
+    .then(t => { if (t) document.getElementById('sha').textContent = 'sha256: ' + t.trim().split(/\\s+/)[0]; })
+    .catch(() => {});
+</script>
+</body>
+</html>
