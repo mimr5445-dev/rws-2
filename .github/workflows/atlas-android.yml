@@ -26,14 +26,21 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - name: Install pinned platform and build tools
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          # The ubuntu-latest image ships an Android SDK; pin the packages we build against.
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          ls "$ANDROID_HOME" || true
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
       - name: Compile, align, sign, verify
-        env:
-          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-35/android.jar
-          ANDROID_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/35.0.0
-        run: bash android/build-atlas.sh
+        run: |
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          export ANDROID_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          bash android/build-atlas.sh
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-apk
