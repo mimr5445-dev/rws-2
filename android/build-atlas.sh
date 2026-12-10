@@ -33,9 +33,18 @@ echo "== aapt2 link (assets: textures, countries.bin, tank.glb) =="
   -o "$D/base.apk"
 
 echo "== javac =="
-find "$APP/src" "$D/java" -name '*.java' -print0 |
+if ! find "$APP/src" "$D/java" -name '*.java' -print0 |
   xargs -0 javac -Xlint:-options -encoding UTF-8 -source 8 -target 8 \
-    -bootclasspath "$ANDROID_JAR:$ANDROID_TOOLS/core-lambda-stubs.jar" -d "$D/classes"
+    -bootclasspath "$ANDROID_JAR:$ANDROID_TOOLS/core-lambda-stubs.jar" -d "$D/classes" \
+    > "$D/javac.log" 2>&1; then
+  echo "== javac failed =="
+  cat "$D/javac.log"
+  # GitHub annotations are the only log channel reachable from the agent sandbox.
+  msg=$(grep -E "error:|symbol:|location:" "$D/javac.log" | head -14 | tr '\n' '|' | sed 's/%/%25/g')
+  echo "::error title=javac::${msg}"
+  exit 1
+fi
+cat "$D/javac.log" || true
 jar cf "$D/classes.jar" -C "$D/classes" .
 
 echo "== d8 =="
