@@ -103,10 +103,13 @@ jobs:
             sleep 18
             adb exec-out screencap -p > shot-02-panels.png
 
-            # 3. second phone profile: 720p
+            # 3. second phone profile: 720p, fresh demo with the sheet collapsed
             adb shell wm size 720x1560
             adb shell wm density 320
-            sleep 8
+            sleep 6
+            adb shell am force-stop studio.rakanws.atlas
+            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true
+            sleep 20
             adb exec-out screencap -p > shot-03-720p.png
 
             # 4. recording of the running scenario with a country tap
@@ -116,7 +119,9 @@ jobs:
             sleep 16
             adb pull /sdcard/atlas-demo.mp4 atlas-demo.mp4 || true
 
-            # 5. landscape: sheet docked to the side, scene unobstructed
+            # 5. landscape: unit panel docked to the side, timeline bottom-left
+            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true --ei tab 1
+            sleep 10
             adb shell wm size 2340x1080
             adb shell wm density 440
             sleep 10
