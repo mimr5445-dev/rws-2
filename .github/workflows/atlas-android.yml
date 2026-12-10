@@ -85,58 +85,32 @@ jobs:
             adb shell wm size
             adb shell wm density
             adb install -r artifacts/*.apk
-            adb shell wm size 720x1560
-            adb shell wm density 320
-            sleep 6
 
-            # one pose, one stage disabled per launch: isolates the ocean artifact
-            adb shell am force-stop studio.rakanws.atlas
-            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static
-            sleep 13
-            adb exec-out screencap -p > dbg-0-base.png
-            adb shell am force-stop studio.rakanws.atlas
-            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,matte
-            sleep 13
-            adb exec-out screencap -p > dbg-1-matte.png
-            adb shell am force-stop studio.rakanws.atlas
-            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,nospec
-            sleep 13
-            adb exec-out screencap -p > dbg-2-nospec.png
-            adb shell am force-stop studio.rakanws.atlas
-            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,nobump
-            sleep 13
-            adb exec-out screencap -p > dbg-3-nobump.png
-            adb shell am force-stop studio.rakanws.atlas
-            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,nonight
-            sleep 13
-            adb exec-out screencap -p > dbg-4-nonight.png
-            adb shell am force-stop studio.rakanws.atlas
-            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --es dbg static,nopost
-            sleep 13
-            adb exec-out screencap -p > dbg-5-nopost.png
-
-            # deliverables on the real device profiles
-            adb shell wm size reset
-            adb shell wm density reset
-            sleep 6
-            adb shell am force-stop studio.rakanws.atlas
+            # 1. native 1080p portrait, demo running, sheet collapsed
             adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true
-            sleep 22
+            sleep 24
             adb exec-out screencap -p > shot-01-portrait-1080.png
-            adb shell input swipe 540 2105 540 1400 450
-            sleep 6
+
+            # 2. property panel open (same demo, unit tab)
+            adb shell am force-stop studio.rakanws.atlas
+            adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true --ei tab 1
+            sleep 18
             adb exec-out screencap -p > shot-02-panels.png
 
+            # 3. second phone profile: 720p
             adb shell wm size 720x1560
             adb shell wm density 320
             sleep 8
             adb exec-out screencap -p > shot-03-720p.png
+
+            # 4. recording of the running scenario with a country tap
             adb shell screenrecord --time-limit 20 --bit-rate 6000000 /sdcard/atlas-demo.mp4 &
             sleep 8
-            adb shell input tap 360 780
+            adb shell input tap 560 900
             sleep 12
             adb pull /sdcard/atlas-demo.mp4 atlas-demo.mp4 || true
 
+            # 5. landscape: sheet docked to the side, scene unobstructed
             adb shell wm size 2340x1080
             adb shell wm density 440
             sleep 10

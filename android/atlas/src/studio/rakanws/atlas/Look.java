@@ -10,12 +10,12 @@ final class Look {
   float bump = 0.55f;         // relief strength of the terrain normal
   float night = 0.95f;        // night-lights contribution
   float atmosphere = 1.0f;    // rim light strength
-  float exposure = 1.12f;
+  float exposure = 1.06f;
   float symbolScale = 12000f; // metres of real size -> metres of symbolic size
   boolean borders = true;
   boolean shadows = true;
   boolean post = true;        // filmic composite; off = raw scene blit
-  float bloom = 0.75f;
+  float bloom = 0.55f;
   float vignette = 0.30f;
   float specular = 1f;        // ocean sun glint weight
   boolean matte = false;      // albedo only, for stage isolation
