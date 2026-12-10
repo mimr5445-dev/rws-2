@@ -86,28 +86,40 @@ jobs:
             adb shell wm density
             adb install -r artifacts/*.apk
             adb shell am start -W -n studio.rakanws.atlas/.AtlasActivity --ez demo true
-            sleep 15
-            adb exec-out screencap -p > shot-01-portrait.png
-            adb shell screenrecord --time-limit 16 --bit-rate 4000000 /sdcard/atlas-demo.mp4 &
+            sleep 22
+            adb exec-out screencap -p > shot-01-portrait-1080.png
+
+            # expand the bottom sheet with a real finger drag on the handle
+            adb shell input swipe 540 2210 540 1450 450
             sleep 6
-            adb shell input swipe 540 1250 900 1000 350
-            sleep 2
-            adb exec-out screencap -p > shot-02-orbit.png
-            adb shell input tap 540 1150
-            sleep 3
-            adb exec-out screencap -p > shot-03-tap.png
+            adb exec-out screencap -p > shot-02-panels.png
+            adb shell input swipe 540 1500 540 2230 350
+            sleep 4
+
+            # second device profile: 720p phone, smoother on software rendering
+            adb shell wm size 720x1560
+            adb shell wm density 320
             sleep 8
+            adb exec-out screencap -p > shot-03-720p.png
+            adb shell screenrecord --time-limit 20 --bit-rate 4000000 /sdcard/atlas-demo.mp4 &
+            sleep 8
+            adb shell input tap 360 800
+            sleep 12
             adb pull /sdcard/atlas-demo.mp4 atlas-demo.mp4 || true
-            adb shell settings put system accelerometer_rotation 0
-            adb shell settings put system user_rotation 1
-            sleep 5
+
+            # landscape: rotate the logical display, not just the sensor
+            adb shell wm size 2340x1080
+            adb shell wm density 440
+            sleep 10
             adb exec-out screencap -p > shot-04-landscape.png
-            adb shell settings put system user_rotation 0
-            sleep 3
-            adb exec-out screencap -p > shot-05-back-portrait.png
-            adb shell dumpsys SurfaceFlinger --list | head -20 || true
+            adb shell wm size reset
+            adb shell wm density reset
+            sleep 8
+            adb exec-out screencap -p > shot-05-portrait-restored.png
+            adb shell wm size
+            adb shell wm density
             adb logcat -d -s ATLAS:* AndroidRuntime:E > logcat-atlas.txt || true
-            tail -60 logcat-atlas.txt
+            cat logcat-atlas.txt
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-emulator-proof

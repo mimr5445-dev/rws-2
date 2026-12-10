@@ -96,10 +96,11 @@ node tools/atlas/build-icon.mjs        # أيقونة التطبيق
 
 | الدليل | المسار |
 | --- | --- |
-| لقطة عمودية | `public/releases/atlas/proof/shot-01-portrait.png` |
-| لقطة بعد سحب الكاميرا | `public/releases/atlas/proof/shot-02-orbit.png` |
-| لقطة بعد لمس الكرة | `public/releases/atlas/proof/shot-03-tap.png` |
-| لقطة أفقية | `public/releases/atlas/proof/shot-04-landscape.png` |
+| لقطة عمودية 1080p | `public/releases/atlas/proof/shot-01-portrait-1080.png` |
+| لوحات مفتوحة (سحب المقبض) | `public/releases/atlas/proof/shot-02-panels.png` |
+| ملف هاتف 720p | `public/releases/atlas/proof/shot-03-720p.png` |
+| لقطة أفقية 2340×1080 | `public/releases/atlas/proof/shot-04-landscape.png` |
+| عودة للعمودي | `public/releases/atlas/proof/shot-05-portrait-restored.png` |
 | تسجيل شاشة (المحاكي) | `public/releases/atlas/proof/atlas-demo.mp4` |
 | سجل المحرك | `public/releases/atlas/proof/logcat-atlas.txt` |
 

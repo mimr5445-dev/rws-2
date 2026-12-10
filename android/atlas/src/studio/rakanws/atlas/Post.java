@@ -171,7 +171,7 @@ final class Post {
     GLES30.glUniform1i(uCompositeBloom, 1);
     GLES30.glUniform1f(uExposure, exposure);
     GLES30.glUniform1f(uBloom, bloomStrength);
-    GLES30.glUniform1f(uVignette, 0.55f);
+    GLES30.glUniform1f(uVignette, 0.32f);
     GLES30.glUniform1f(uTime, time);
     Gl.drawFullscreenQuad();
     GLES30.glActiveTexture(GLES30.GL_TEXTURE0);

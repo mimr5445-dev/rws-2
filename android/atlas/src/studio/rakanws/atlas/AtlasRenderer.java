@@ -95,8 +95,8 @@ final class AtlasRenderer implements GLSurfaceView.Renderer {
     double[] start = scenario.positionAt(scenario.time);
     camera.lat = start[0];
     camera.lon = start[1];
-    camera.altitude = 0.36f;
-    camera.tilt = 14f;
+    camera.altitude = 0.30f;
+    camera.tilt = 20f;
   }
 
   @Override
@@ -207,6 +207,10 @@ final class AtlasRenderer implements GLSurfaceView.Renderer {
     }
     if (look.followUnit) {
       camera.setFocus(unitLat, unitLon);
+    }
+    if (look.cinematicDrift) {
+      camera.tilt = (float) (18.0 + 9.0 * Math.sin(t * 0.35));
+      camera.altitude = (float) (0.28 + 0.05 * Math.sin(t * 0.21));
     }
     camera.tick(dt);
     camera.update(width, height);

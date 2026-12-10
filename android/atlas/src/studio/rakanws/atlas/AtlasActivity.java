@@ -119,9 +119,11 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
 
     if (demo) {
       renderer.scenario.playing = true;
-      renderer.look.autoOrbit = true;
+      renderer.scenario.turretSweep = true;
+      renderer.look.followUnit = true;
+      renderer.look.cinematicDrift = true;
       renderer.look.refresh();
-      renderer.note("عرض تلقائي: الوحدة تتحرك والكاميرا تدور");
+      renderer.note("عرض تلقائي: الوحدة تسير والكاميرا تتابعها");
       setSheetTranslation(maxTrans, false);
     }
   }
@@ -212,6 +214,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
 
     statusLine = label("", 10f, MUTED);
     statusLine.setSingleLine(true);
+    statusLine.setMinHeight(dp(16));
     statusLine.setEllipsize(android.text.TextUtils.TruncateAt.END);
 
     column.addView(row);

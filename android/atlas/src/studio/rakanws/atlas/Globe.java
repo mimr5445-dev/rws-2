@@ -112,7 +112,7 @@ final class Globe {
     "  vec3 H = normalize(L + V);\n" +
     "  float spec = pow(max(dot(Nb, H), 0.0), mix(20.0, 190.0, water)) * water;\n" +
     "  float direct = smoothstep(-0.10, 0.20, dot(N, L));\n" +
-    "  vec3 ambient = mix(vec3(0.010, 0.016, 0.028), vec3(0.20, 0.26, 0.36), 0.5 + 0.5 * N.y) * 0.55;\n" +
+    "  vec3 ambient = mix(vec3(0.014, 0.022, 0.040), vec3(0.24, 0.30, 0.42), 0.5 + 0.5 * N.y) * 0.60;\n" +
     "  vec3 color = albedo * (ambient + uSunColor * ndl * direct * sh);\n" +
     "  color += uSunColor * spec * sh * 0.55;\n" +
     "  color += texture(uNightTex, vUv).rgb * (1.0 - direct) * uNightMix;\n" +

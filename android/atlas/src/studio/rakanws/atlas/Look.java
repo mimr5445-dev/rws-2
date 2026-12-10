@@ -5,17 +5,18 @@ import android.opengl.GLES30;
 /** Cinematic look controls. Everything the director can change per shot lives here. */
 final class Look {
 
-  float sunAzimuth = 236f;    // degrees, 0 = +X (longitude 0), clockwise seen from north
-  float sunElevation = 27f;   // degrees above the horizon
+  float sunAzimuth = 32f;     // degrees, 0 = +X (longitude 0), clockwise seen from north
+  float sunElevation = 41f;   // degrees above the horizon
   float bump = 0.55f;         // relief strength of the terrain normal
-  float night = 0.85f;        // night-lights contribution
+  float night = 0.95f;        // night-lights contribution
   float atmosphere = 1.0f;    // rim light strength
-  float exposure = 1.08f;
-  float symbolScale = 9000f;  // metres of real size -> metres of symbolic size
+  float exposure = 1.12f;
+  float symbolScale = 12000f; // metres of real size -> metres of symbolic size
   boolean borders = true;
   boolean shadows = true;
   boolean autoOrbit = false;
   boolean followUnit = false;
+  boolean cinematicDrift = false;
 
   final float[] sunDir = new float[3];
 

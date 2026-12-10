@@ -23,6 +23,12 @@ final class UnitLayer {
   private final int uMvp, uModel, uBaseColor, uMetallic, uRoughness, uSunDir, uSunColor, uCamPos, uFn;
   private final int uDepthMvp;
 
+  private int markerProgram, markerVbo, markerVertices = 65;
+  private int uMarkerMvp, uMarkerColor;
+  private final float[] markerLocal = new float[16];
+  private final float[] markerMvp = new float[16];
+  boolean showMarker = true;
+
   final float[] world = new float[16];
   final float[] up = new float[3];
   final float[] east = new float[3];
@@ -77,7 +83,7 @@ final class UnitLayer {
     "  vec3 H = normalize(L + V);\n" +
     "  float shininess = mix(180.0, 6.0, clamp(uRoughness, 0.0, 1.0));\n" +
     "  float spec = pow(max(dot(N, H), 0.0), shininess) * (0.25 + 0.75 * (1.0 - uRoughness));\n" +
-    "  vec3 ambient = mix(vec3(0.020, 0.026, 0.040), vec3(0.24, 0.30, 0.42), 0.5 + 0.5 * N.y) * 0.85;\n" +
+    "  vec3 ambient = mix(vec3(0.045, 0.055, 0.075), vec3(0.30, 0.37, 0.50), 0.5 + 0.5 * N.y) * 1.0;\n" +
     "  vec3 albedo = uBaseColor;\n" +
     "  vec3 color = albedo * (ambient + uSunColor * ndl * 1.05);\n" +
     "  color += uSunColor * spec * (0.35 + 0.65 * uMetallic) * smoothstep(-0.05, 0.35, ndl);\n" +
@@ -112,7 +118,11 @@ final class UnitLayer {
     uCamPos = Gl.uniform(program, "uCamPos");
     uFn = Gl.uniform(program, "uFn");
     uDepthMvp = Gl.uniform(depthProgram, "uMvp");
+    markerProgram = Gl.program(MARKER_VERT, MARKER_FRAG, "unit-marker");
+    uMarkerMvp = Gl.uniform(markerProgram, "uMvp");
+    uMarkerColor = Gl.uniform(markerProgram, "uColor");
     upload();
+    uploadMarker();
     Matrix.setIdentityM(world, 0);
   }
 
@@ -145,6 +155,52 @@ final class UnitLayer {
     GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0);
     GLES30.glBindBuffer(GLES30.GL_ELEMENT_ARRAY_BUFFER, 0);
     Gl.check("unit upload");
+  }
+
+  private void uploadMarker() {
+    float[] ring = new float[markerVertices * 3];
+    for (int i = 0; i < markerVertices; i++) {
+      double a = i * Math.PI * 2.0 / (markerVertices - 1);
+      ring[i * 3] = (float) Math.cos(a);
+      ring[i * 3 + 1] = 0f;
+      ring[i * 3 + 2] = (float) Math.sin(a);
+    }
+    java.nio.FloatBuffer buf = java.nio.ByteBuffer
+      .allocateDirect(ring.length * 4)
+      .order(java.nio.ByteOrder.nativeOrder())
+      .asFloatBuffer();
+    buf.put(ring).position(0);
+    int[] id = new int[1];
+    GLES30.glGenBuffers(1, id, 0);
+    markerVbo = id[0];
+    GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, markerVbo);
+    GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, ring.length * 4, buf, GLES30.GL_STATIC_DRAW);
+    GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0);
+  }
+
+  /** Director's ground ring: keeps a 7 m unit findable at any orbital altitude. */
+  private void drawMarker() {
+    if (!showMarker) return;
+    GLES30.glUseProgram(markerProgram);
+    Matrix.setIdentityM(markerLocal, 0);
+    float radius = boundingRadiusMetres * 1.75f;
+    Matrix.scaleM(markerLocal, 0, radius, 1f, radius);
+    Matrix.translateM(markerLocal, 0, 0f, 0.6f, 0f);
+    Matrix.multiplyMM(tmp, 0, world, 0, markerLocal, 0);
+    Matrix.multiplyMM(markerMvp, 0, viewProj, 0, tmp, 0);
+    GLES30.glUniformMatrix4fv(uMarkerMvp, 1, false, markerMvp, 0);
+    GLES30.glUniform4f(uMarkerColor, 1.0f, 0.74f, 0.34f, 0.85f);
+    GLES30.glEnable(GLES30.GL_BLEND);
+    GLES30.glBlendFunc(GLES30.GL_SRC_ALPHA, GLES30.GL_ONE_MINUS_SRC_ALPHA);
+    GLES30.glDepthMask(false);
+    GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, markerVbo);
+    GLES30.glEnableVertexAttribArray(0);
+    GLES30.glVertexAttribPointer(0, 3, GLES30.GL_FLOAT, false, 12, 0);
+    GLES30.glDrawArrays(GLES30.GL_LINE_STRIP, 0, markerVertices);
+    GLES30.glDisableVertexAttribArray(0);
+    GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0);
+    GLES30.glDepthMask(true);
+    GLES30.glDisable(GLES30.GL_BLEND);
   }
 
   int triangles() {
@@ -263,6 +319,7 @@ final class UnitLayer {
     }
     GLES30.glDisableVertexAttribArray(1);
     GLES30.glDisableVertexAttribArray(0);
+    drawMarker();
   }
 
   private void drawPrimitive(Gltf.Primitive prim, boolean withNormals) {
@@ -279,6 +336,19 @@ final class UnitLayer {
     GLES30.glBindBuffer(GLES30.GL_ELEMENT_ARRAY_BUFFER, 0);
     GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0);
   }
+
+  private static final String MARKER_VERT =
+    "#version 300 es\n" +
+    "layout(location = 0) in vec3 aPos;\n" +
+    "uniform mat4 uMvp;\n" +
+    "void main() { gl_Position = uMvp * vec4(aPos, 1.0); }\n";
+
+  private static final String MARKER_FRAG =
+    "#version 300 es\n" +
+    "precision mediump float;\n" +
+    "uniform vec4 uColor;\n" +
+    "out vec4 outColor;\n" +
+    "void main() { outColor = uColor; }\n";
 
   /** Shadow-frustum fit around this unit: tight is cheap and crisp. */
   void fitShadow(Shadow shadow) {
