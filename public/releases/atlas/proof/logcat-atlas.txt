@@ -1,37 +1,35 @@
 --------- beginning of main
-12-10 02:21:59.852  3447  3476 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
-12-10 02:22:00.831  3447  3476 I ATLAS   : offscreen target: RGBA16F
-12-10 02:22:00.843  3447  3476 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
-12-10 02:22:00.992  3447  3476 I ATLAS   : countries: 224 · rings 1827 · points 68739
-12-10 02:22:01.178  3447  3476 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:22:01.365  3447  3476 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:22:01.674  3447  3476 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:22:01.750  3447  3476 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
-12-10 02:22:01.785  3447  3476 I ATLAS   : post targets 1080x2138 bloom 270x534
-12-10 02:22:01.786  3447  3476 I ATLAS   : surface 1080x2138 density 440
-12-10 02:22:59.906  4236  4309 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
-12-10 02:23:00.121  4236  4309 I ATLAS   : offscreen target: RGBA16F
-12-10 02:23:00.141  4236  4309 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
-12-10 02:23:00.197  4236  4309 I ATLAS   : countries: 224 · rings 1827 · points 68739
-12-10 02:23:00.440  4236  4309 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:23:00.719  4236  4309 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:23:01.194  4236  4309 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
-12-10 02:23:01.226  4236  4309 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
-12-10 02:23:01.244  4236  4309 I ATLAS   : post targets 1080x2138 bloom 270x534
-12-10 02:23:01.248  4236  4309 I ATLAS   : surface 1080x2138 density 440
-12-10 02:23:48.582  4236  4309 I ATLAS   : post targets 720x1358 bloom 180x339
-12-10 02:23:48.582  4236  4309 I ATLAS   : surface 720x1358 density 320
-12-10 02:23:53.402  4236  4309 I ATLAS   : post targets 720x1424 bloom 180x356
-12-10 02:23:53.402  4236  4309 I ATLAS   : surface 720x1424 density 320
-12-10 02:24:01.938  4236  4309 I ATLAS   : post targets 720x1469 bloom 180x367
-12-10 02:24:01.950  4236  4309 I ATLAS   : surface 720x1469 density 320
-12-10 02:24:04.976  4236  4309 I ATLAS   : post targets 720x1421 bloom 180x355
-12-10 02:24:04.986  4236  4309 I ATLAS   : surface 720x1421 density 320
-12-10 02:24:39.253  4236  4309 I ATLAS   : post targets 2340x941 bloom 585x235
-12-10 02:24:39.253  4236  4309 I ATLAS   : surface 2340x941 density 320
-12-10 02:24:44.358  4236  4309 I ATLAS   : post targets 2340x989 bloom 585x247
-12-10 02:24:44.358  4236  4309 I ATLAS   : surface 2340x989 density 440
-12-10 02:25:14.002  4236  4309 I ATLAS   : post targets 1080x2204 bloom 270x551
-12-10 02:25:14.003  4236  4309 I ATLAS   : surface 1080x2204 density 440
-12-10 02:25:18.432  4236  4309 I ATLAS   : post targets 1080x2138 bloom 270x534
-12-10 02:25:18.432  4236  4309 I ATLAS   : surface 1080x2138 density 440
+12-10 02:32:26.091  2479  2551 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-10 02:32:26.801  2479  2551 I ATLAS   : offscreen target: RGBA16F
+12-10 02:32:26.831  2479  2551 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
+12-10 02:32:26.959  2479  2551 I ATLAS   : countries: 224 · rings 1827 · points 68739
+12-10 02:32:27.033  2479  2551 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:32:27.168  2479  2551 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:32:27.324  2479  2551 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:32:27.364  2479  2551 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
+12-10 02:32:27.384  2479  2551 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 02:32:27.384  2479  2551 I ATLAS   : surface 1080x2138 density 440
+12-10 02:33:08.894  3390  3444 I ATLAS   : GL_VERSION OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) · GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-10 02:33:09.939  3390  3444 I ATLAS   : offscreen target: RGBA16F
+12-10 02:33:09.970  3390  3444 I ATLAS   : glTF tank.glb · nodes 2 · triangles 1352
+12-10 02:33:10.281  3390  3444 I ATLAS   : countries: 224 · rings 1827 · points 68739
+12-10 02:33:10.652  3390  3444 I ATLAS   : texture earth_day.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:33:10.890  3390  3444 I ATLAS   : texture earth_night.jpg 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:33:11.163  3390  3444 I ATLAS   : texture earth_bump.png 2048x1024 ARGB_8888 fmt 0x1908
+12-10 02:33:11.213  3390  3444 I ATLAS   : texture earth_water.png 800x400 ARGB_8888 fmt 0x1908
+12-10 02:33:11.233  3390  3444 I ATLAS   : post targets 1080x2138 bloom 270x534
+12-10 02:33:11.233  3390  3444 I ATLAS   : surface 1080x2138 density 440
+12-10 02:33:43.329  3390  3444 I ATLAS   : post targets 720x1358 bloom 180x339
+12-10 02:33:43.335  3390  3444 I ATLAS   : surface 720x1358 density 440
+12-10 02:33:44.959  3390  3444 I ATLAS   : post targets 720x1424 bloom 180x356
+12-10 02:33:44.959  3390  3444 I ATLAS   : surface 720x1424 density 320
+12-10 02:34:27.267  3390  3444 I ATLAS   : post targets 720x1376 bloom 180x344
+12-10 02:34:27.267  3390  3444 I ATLAS   : surface 720x1376 density 320
+12-10 02:34:27.863  3390  3444 I ATLAS   : post targets 720x1421 bloom 180x355
+12-10 02:34:27.863  3390  3444 I ATLAS   : surface 720x1421 density 320
+12-10 02:34:32.619  3390  3444 I ATLAS   : post targets 2340x941 bloom 585x235
+12-10 02:34:32.619  3390  3444 I ATLAS   : surface 2340x941 density 320
+12-10 02:34:35.247  3390  3444 I ATLAS   : post targets 2340x989 bloom 585x247
+12-10 02:34:35.247  3390  3444 I ATLAS   : surface 2340x989 density 440
+12-10 02:34:51.877  3390  3444 I ATLAS   : post targets 1080x2204 bloom 270x551
+12-10 02:34:51.877  3390  3444 I ATLAS   : surface 1080x2204 density 440
