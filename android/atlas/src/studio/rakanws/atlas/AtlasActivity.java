@@ -60,6 +60,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
   private LinearLayout topBar, topStack, timeline, sheet, header, tabs, content;
   private ScrollView scroller;
   private TextView fpsChip, glChip, statusLine, coordChip, timeLabel, playButton, speedChip, sheetButton;
+  private TextView livePos, liveTurret;
   private TextView countryChip, countryFly, countryWaypoint;
   private SeekBar seekBar;
   private LinearLayout countryRow;
@@ -245,7 +246,11 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     row.addView(title, titleLp);
 
     fpsChip = label("— إطار/ث", 11f, GOOD);
-    row.addView(fpsChip);
+    fpsChip.setSingleLine(true);
+    LinearLayout.LayoutParams fpsLp = new LinearLayout.LayoutParams(
+      ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    fpsLp.setMargins(dp(8), 0, 0, 0);
+    row.addView(fpsChip, fpsLp);
 
     LinearLayout row2 = new LinearLayout(this);
     row2.setOrientation(LinearLayout.HORIZONTAL);
@@ -525,6 +530,8 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
 
   private void rebuildPanel() {
     content.removeAllViews();
+    livePos = null;
+    liveTurret = null;
     if (tab == 0) scenePanel();
     else if (tab == 1) unitPanel();
     else if (tab == 2) routePanel();
@@ -602,7 +609,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     void value(int v);
   }
 
-  private void slider(String name, int min, int max, int value, String suffix, ValueSink sink) {
+  private TextView slider(String name, int min, int max, int value, String suffix, ValueSink sink) {
     LinearLayout head = row();
     TextView title = label(name, 12f, TEXT);
     head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -627,6 +634,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
       public void onStopTrackingTouch(SeekBar seek) {}
     });
     content.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(36)));
+    return readout;
   }
 
   private interface FlagSink {
@@ -708,11 +716,11 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
   private void unitPanel() {
     sectionTitle("الوحدة النشطة");
     note("دبابة قتال رئيسية · glTF 2.0 · " + last.triangles + " مثلث · عقدة دوّارة");
-    note(String.format(Locale.US, "الموقع %.4f°, %.4f° · الارتفاع %.0f كم",
+    livePos = note(String.format(Locale.US, "الموقع %.4f°, %.4f° · الارتفاع %.0f كم",
       last.lat, last.lon, last.altitude * Geodesy.R_METRES / 1000.0));
 
     sectionTitle("البرج");
-    slider("زاوية البرج", 0, 359, (int) last.turretYaw, "°", v -> {
+    liveTurret = slider("زاوية البرج", 0, 359, (int) last.turretYaw, "°", v -> {
       renderer.scenario.turretSweep = false;
       runOnGl(() -> renderer.scenario.turretYaw = v);
     });
@@ -723,7 +731,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     sectionTitle("التحكم");
     actionRow(
       chip("طِر إلى الوحدة", true, () -> renderer.flyToUnit()),
-      chip("اتبعها", false, () -> {
+      chip("اتبعها", renderer.look.followUnit, () -> {
         renderer.look.followUnit = true;
         renderer.note("الكاميرا تتبع الوحدة");
       }));
@@ -897,6 +905,13 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
       fpsChip.setText(String.format(Locale.US, "%.0f إطار/ث", s.fps) + (s.hdr ? " · HDR" : ""));
       glChip.setText(s.glVersion + " · " + rendererName(s.glRenderer));
       coordChip.setText(String.format(Locale.US, "%.2f°, %.2f°", s.lat, s.lon));
+      if (livePos != null) {
+        livePos.setText(String.format(Locale.US, "الموقع %.4f°, %.4f° · الارتفاع %.0f كم",
+          s.lat, s.lon, s.altitude * Geodesy.R_METRES / 1000.0));
+      }
+      if (liveTurret != null && renderer.scenario.turretSweep) {
+        liveTurret.setText(Math.round(s.turretYaw) + "°");
+      }
       if (!scrubbing) {
         seekBar.setProgress((int) (1000.0 * s.time / Math.max(0.001, s.duration)));
       }

@@ -104,10 +104,10 @@ jobs:
             adb exec-out screencap -p > shot-03-720p.png
 
             # 4. recording of the running scenario with a country tap
-            adb shell screenrecord --time-limit 20 --bit-rate 6000000 /sdcard/atlas-demo.mp4 &
-            sleep 8
+            adb shell screenrecord --time-limit 18 --bit-rate 6000000 /sdcard/atlas-demo.mp4 &
+            sleep 7
             adb shell input tap 560 900
-            sleep 12
+            sleep 16
             adb pull /sdcard/atlas-demo.mp4 atlas-demo.mp4 || true
 
             # 5. landscape: sheet docked to the side, scene unobstructed
@@ -128,7 +128,6 @@ jobs:
           name: atlas-emulator-proof
           path: |
             shot-*.png
-            dbg-*.png
             atlas-demo.mp4
             logcat-atlas.txt
 

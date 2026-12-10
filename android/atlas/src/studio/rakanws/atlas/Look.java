@@ -11,7 +11,7 @@ final class Look {
   float night = 0.95f;        // night-lights contribution
   float atmosphere = 1.0f;    // rim light strength
   float exposure = 1.06f;
-  float symbolScale = 12000f; // metres of real size -> metres of symbolic size
+  float symbolScale = 14000f; // metres of real size -> metres of symbolic size
   boolean borders = true;
   boolean shadows = true;
   boolean post = true;        // filmic composite; off = raw scene blit
