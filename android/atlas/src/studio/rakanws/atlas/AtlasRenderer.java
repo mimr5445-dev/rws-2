@@ -62,7 +62,7 @@ final class AtlasRenderer implements GLSurfaceView.Renderer {
   private Sky sky;
   private Shadow shadow;
   private Post post;
-  private UnitLayer units;
+  UnitLayer units;
 
   private int width = 1, height = 1;
   private long lastFrameNanos;

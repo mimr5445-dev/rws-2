@@ -544,6 +544,8 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     if (text == null || text.isEmpty()) return;
     if (text.equals(statusText) && !sticky) return;
     statusText = text;
+    statusLine.animate().cancel();
+    statusLine.setAlpha(1f);
     statusLine.setText(text);
     statusLine.setTextColor(color);
     statusLine.setVisibility(View.VISIBLE);
@@ -554,7 +556,9 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
     hideStatus.seq = seq;
   }
 
-  private final Runnable hideStatus = new Runnable() {
+  private final HideStatus hideStatus = new HideStatus();
+
+  private final class HideStatus implements Runnable {
     int seq;
 
     @Override
@@ -565,7 +569,7 @@ public final class AtlasActivity extends Activity implements AtlasRenderer.Liste
         statusLine.setAlpha(1f);
       }).start();
     }
-  };
+  }
 
   private TextView note(String text) {
     TextView t = label(text, 11f, MUTED);
