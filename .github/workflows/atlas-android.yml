@@ -163,5 +163,8 @@ jobs:
             echo "no changes to publish"
           else
             git commit -m "ci(atlas): publish APK + emulator evidence [skip ci]"
+            # the branch may have moved while the emulator was booting
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
             git push
           fi
