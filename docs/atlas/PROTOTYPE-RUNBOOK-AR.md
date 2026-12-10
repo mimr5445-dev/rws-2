@@ -18,6 +18,7 @@
 | مجسم ثلاثي الأبعاد | دبابة glTF 2.0 (1 352 مثلثًا، 5 أجزاء، 3 مواد، برج دوّار) على إحداثيات حقيقية |
 | الحركة | مسار دائرة عظمى (slerp) من 4 نقاط + اتجاه محسوب + برج متحرك |
 | الظل | خريطة عمق 1024² حول الوحدة، إسقاط في تظليل الكرة، PCF 3×3 |
+| علامة الوحدة | حلقة أرضية ذهبية بحجم 1.75× نصف قطر المجسم، تجعل وحدة 7 m قابلة للتحديد من المدار |
 | الإضاءة | شمس اتجاهية + إضاءة بيئية نصف كروية + حافة غلاف جوي |
 | المعالجة اللاحقة | عتبة توهج + ضبابية أفقية/عمودية + ACES + غاما + تشويش حدّي + حبيبات |
 | الكاميرا | مدار جغرافي (تركيز/ارتفاع/ميل) + لمس + تقريب بإصبعين + طيران متحرك |
@@ -101,6 +102,7 @@ node tools/atlas/build-icon.mjs        # أيقونة التطبيق
 | ملف هاتف 720p | `public/releases/atlas/proof/shot-03-720p.png` |
 | لقطة أفقية 2340×1080 | `public/releases/atlas/proof/shot-04-landscape.png` |
 | عودة للعمودي | `public/releases/atlas/proof/shot-05-portrait-restored.png` |
+| منظر مداري (الكرة كاملة) | `public/releases/atlas/proof/shot-06-orbit.png` |
 | تسجيل شاشة (المحاكي) | `public/releases/atlas/proof/atlas-demo.mp4` |
 | سجل المحرك | `public/releases/atlas/proof/logcat-atlas.txt` |
 | عزل المرحلة: المشهد كما هو | `public/releases/atlas/proof/dbg-0-base.png` |
