@@ -3,7 +3,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { MotionAudio } from "./audio";
+import { ImpactKind, MotionAudio } from "./audio";
 import {
   ENVIRONMENTS,
   PROPS,
@@ -563,7 +563,7 @@ export class MotionEngine {
             : new THREE.Vector3(ch.group.position.x + Math.sin(yaw) * 6.5, 0.2, ch.group.position.z + Math.cos(yaw) * 6.5);
           window.setTimeout(() => {
             if (this.disposed) return;
-            this.vfx.spawnThrown(from, to, 0.95, (p) => this.triggerExplosionAt(p));
+            this.vfx.spawnThrown(from, to, 0.95, (p) => this.triggerExplosionAt(p, "generic"));
           }, 420);
         }
       }
@@ -632,27 +632,34 @@ export class MotionEngine {
             for (let r = 0; r < count; r++) {
               window.setTimeout(() => {
                 if (this.disposed) return;
-                this.audio.playMissileLaunch(1.1);
+                this.audio.playLaunch("rocket", 1.1);
                 const spread = target.clone().add(
                   new THREE.Vector3((Math.random() - 0.5) * 2.2, 0, (Math.random() - 0.5) * 2.2),
                 );
                 this.vfx.spawnMissile(vh.getMuzzleWorld(), spread, 1.15, 4.6, (pos) => {
-                  this.triggerExplosionAt(pos);
+                  this.triggerExplosionAt(pos, "rocket");
                 });
               }, r * 260);
             }
           } else if (weapon === "missile") {
-            this.audio.playMissileLaunch(ev.dur ?? 1.25);
+            this.audio.playLaunch("missile", ev.dur ?? 1.25);
             this.shake = Math.max(this.shake, 0.18);
             this.vfx.spawnMissile(muzzle, target, ev.dur ?? 1.25, vh.flying ? 0.6 : 3.2, (pos) => {
-              this.triggerExplosionAt(pos);
+              this.triggerExplosionAt(pos, "missile");
+            });
+          } else if (weapon === "ballistic") {
+            // صاروخ أرض-أرض: صوت إطلاق وارتطام مختلفان عن صاروخ الكروز
+            this.audio.playLaunch("ballistic", ev.dur ?? 1.6);
+            this.shake = Math.max(this.shake, 0.22);
+            this.vfx.spawnMissile(muzzle, target, ev.dur ?? 1.6, 3.8, (pos) => {
+              this.triggerExplosionAt(pos, "ballistic");
             });
           } else {
             // Tank cannon shell
-            this.audio.playCannon();
+            this.audio.playLaunch("shell", ev.dur ?? 0.9);
             this.shake = Math.max(this.shake, 0.28);
             this.vfx.spawnMissile(muzzle, target, ev.dur ?? 0.9, 1.4, (pos) => {
-              this.triggerExplosionAt(pos);
+              this.triggerExplosionAt(pos, "shell");
             });
           }
         }
@@ -661,7 +668,7 @@ export class MotionEngine {
       const pos = new THREE.Vector3(ev.x, 0, ev.z);
       if (withAudioAndVfx) {
         if (ev.effect === "explosion") {
-          this.triggerExplosionAt(pos);
+          this.triggerExplosionAt(pos, "generic");
         } else if (ev.effect === "glass_shatter") {
           this.audio.playGlassShatter();
           this.vfx.spawnGlassShatter(pos);
@@ -699,8 +706,8 @@ export class MotionEngine {
     }
   }
 
-  private triggerExplosionAt(pos: THREE.Vector3) {
-    this.audio.playExplosion();
+  private triggerExplosionAt(pos: THREE.Vector3, kind: ImpactKind = "generic") {
+    this.audio.playExplosion(kind);
     this.vfx.spawnExplosion(pos);
     this.shake = Math.max(this.shake, 0.62);
     // Destroy any fuel barrel / glass / crate near blast radius!

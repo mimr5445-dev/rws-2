@@ -141,6 +141,7 @@ const WEAPONS = new Set<string>([
   "rifle",
   "cannon",
   "missile",
+  "ballistic",
   "rocket_salvo",
   "autocannon",
 ]);

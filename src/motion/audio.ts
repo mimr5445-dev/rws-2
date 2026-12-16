@@ -1,5 +1,29 @@
 import type { MusicTrackId } from "./catalog";
 
+/** نوع الارتطام: يحدد الصوت المسموع. كل سلاح له صوت مختلف، ولا يُستخدم صوت واحد للجميع. */
+export type ImpactKind = "generic" | "ballistic" | "rocket" | "missile" | "shell";
+/**
+ * معاملات الاحتياطي الاصطناعي لكل ارتطام. الـ generic هو الصوت الأصلي دون تغيير.
+ * subFrom/subTo: تردد الثقل بالهرتز. cutFrom/cutTo: حدّة الضوضاء. dur: الطول بالثانية.
+ */
+const BOOM_PROFILES: Record<ImpactKind, { subFrom: number; subTo: number; subGain: number; cutFrom: number; cutTo: number; noiseGain: number; dur: number }> = {
+  generic: { subFrom: 64, subTo: 22, subGain: 0.95, cutFrom: 980, cutTo: 85, noiseGain: 0.82, dur: 1.45 },
+  ballistic: { subFrom: 46, subTo: 16, subGain: 1.0, cutFrom: 620, cutTo: 55, noiseGain: 0.95, dur: 2.2 },
+  missile: { subFrom: 92, subTo: 34, subGain: 0.8, cutFrom: 1900, cutTo: 160, noiseGain: 0.7, dur: 1.1 },
+  rocket: { subFrom: 120, subTo: 58, subGain: 0.6, cutFrom: 2600, cutTo: 420, noiseGain: 0.75, dur: 0.7 },
+  shell: { subFrom: 150, subTo: 70, subGain: 0.9, cutFrom: 3000, cutTo: 500, noiseGain: 0.6, dur: 0.5 },
+};
+
+/** نوع الإطلاق: يحدد صوت البداية لكل سلاح. */
+export type LaunchKind = "missile" | "rocket" | "ballistic" | "shell";
+
+/** ملفات صوتية مرفوعة في public/sounds/ (تُحمَّل عند أول استخدام، ويعمل الاحتياطي الاصطناعي حتى تكتمل). */
+const SOUND_FILES = {
+  ballisticImpact: "/sounds/ballistic-impact.mp3",
+  ballisticLaunch: "/sounds/ballistic-launch.mp3",
+  tankShellLaunch: "/sounds/tank-shell-launch.mp3",
+} as const;
+
 /**
  * Zero-latency procedural Web Audio engine for Rakan Motion Studio.
  * Routes both to speakers and to a MediaStreamAudioDestinationNode so exported
@@ -16,6 +40,8 @@ export class MotionAudio {
   private musicTimer: number | null = null;
   private currentTrack: MusicTrackId | null = null;
   private muted = false;
+  private fileBuffers = new Map<string, AudioBuffer>();
+  private fileRequested = new Set<string>();
 
   ensure(): AudioContext | null {
     if (typeof window === "undefined") return null;
@@ -203,34 +229,83 @@ export class MotionAudio {
     src.stop(t + dur + 0.05);
   }
 
-  playExplosion() {
+  /** تحميل ملف صوتي مرة واحدة فقط. فشل التحميل يبقي الاحتياطي الاصطناعي. */
+  private loadFile(url: string): void {
+    const ctx = this.ctx;
+    if (!ctx || this.fileRequested.has(url)) return;
+    this.fileRequested.add(url);
+    fetch(url)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((ab) => ctx.decodeAudioData(ab))
+      .then((buf) => this.fileBuffers.set(url, buf))
+      .catch(() => {
+        /* يبقى الاحتياطي الاصطناعي. */
+      });
+  }
+
+  /** يشغّل ملفاً إن كان محمّلاً، ويُرجع false إن لم يكن كذلك (فيعمل الاحتياطي). */
+  private playFile(url: string, volume: number): boolean {
+    const ctx = this.ensure();
+    if (!ctx || !this.master) return false;
+    const buf = this.fileBuffers.get(url);
+    if (!buf) {
+      this.loadFile(url);
+      return false;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const g = ctx.createGain();
+    g.gain.value = volume;
+    src.connect(g).connect(this.master);
+    src.start();
+    return true;
+  }
+
+  /** صوت الإطلاق لكل نوع سلاح. */
+  playLaunch(kind: LaunchKind, dur = 1.2) {
+    if (kind === "ballistic" && this.playFile(SOUND_FILES.ballisticLaunch, 0.9)) return;
+    if (kind === "shell" && this.playFile(SOUND_FILES.tankShellLaunch, 0.9)) return;
+    if (kind === "shell") {
+      this.playCannon();
+      return;
+    }
+    this.playMissileLaunch(dur);
+  }
+
+  /**
+   * صوت الارتطام لكل نوع سلاح. كل نوع له معاملات مختلفة في الاحتياطي الاصطناعي:
+   * الطول، والتردد المنخفض (الثقل)، والضوضاء (الحدّة).
+   */
+  playExplosion(kind: ImpactKind = "generic") {
+    if (kind === "ballistic" && this.playFile(SOUND_FILES.ballisticImpact, 1.0)) return;
     const ctx = this.ensure();
     const noise = this.getNoise();
     if (!ctx || !noise || !this.master) return;
+    const p = BOOM_PROFILES[kind];
     const t = ctx.currentTime;
     const sub = ctx.createOscillator();
     sub.type = "sine";
-    sub.frequency.setValueAtTime(64, t);
-    sub.frequency.exponentialRampToValueAtTime(22, t + 1.15);
+    sub.frequency.setValueAtTime(p.subFrom, t);
+    sub.frequency.exponentialRampToValueAtTime(p.subTo, t + p.dur * 0.8);
     const sg = ctx.createGain();
     sg.gain.setValueAtTime(0.001, t);
-    sg.gain.exponentialRampToValueAtTime(0.95, t + 0.025);
-    sg.gain.exponentialRampToValueAtTime(0.0001, t + 1.45);
+    sg.gain.exponentialRampToValueAtTime(p.subGain, t + 0.025);
+    sg.gain.exponentialRampToValueAtTime(0.0001, t + p.dur);
     sub.connect(sg).connect(this.master);
     sub.start(t);
-    sub.stop(t + 1.5);
+    sub.stop(t + p.dur + 0.05);
 
     const rumble = ctx.createBufferSource();
     rumble.buffer = noise;
     const flt = ctx.createBiquadFilter();
     flt.type = "lowpass";
-    flt.frequency.setValueAtTime(980, t);
-    flt.frequency.exponentialRampToValueAtTime(85, t + 1.4);
+    flt.frequency.setValueAtTime(p.cutFrom, t);
+    flt.frequency.exponentialRampToValueAtTime(p.cutTo, t + p.dur * 0.95);
     const rg = ctx.createGain();
-    rg.gain.setValueAtTime(0.82, t);
-    rg.gain.exponentialRampToValueAtTime(0.0001, t + 1.55);
+    rg.gain.setValueAtTime(p.noiseGain, t);
+    rg.gain.exponentialRampToValueAtTime(0.0001, t + p.dur + 0.1);
     rumble.connect(flt).connect(rg).connect(this.master);
-    rumble.start(t, 0, 1.6);
+    rumble.start(t, 0, p.dur + 0.15);
   }
 
   playGlassShatter() {

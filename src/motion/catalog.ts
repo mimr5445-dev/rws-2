@@ -206,7 +206,7 @@ export interface CharacterSpec extends CharacterBase {
 export const CHARACTERS: Record<CharacterAssetId, CharacterSpec> = withIds(CHARACTER_DEFS);
 
 /* ───────────── الآليات ───────────── */
-export type WeaponId = "rifle" | "cannon" | "missile" | "rocket_salvo" | "autocannon";
+export type WeaponId = "rifle" | "cannon" | "missile" | "rocket_salvo" | "autocannon" | "ballistic";
 export type VehicleClass = "armor" | "air" | "support" | "civil";
 export const VEHICLE_CLASSES: Record<VehicleClass, string> = {
   armor: "مدرعات ومدفعية",
@@ -484,7 +484,7 @@ ${list(Object.values(VFX_EFFECTS), (f) => `- \`${f.id}\` — ${f.name}: ${f.desc
 - مشي/ركض/تسلل/زحف: \`{ "t": 0.5, "type": "move", "actor": "rashid_1", "toX": 0, "toZ": 1, "speed": "walk|run|sneak|crawl", "dur": 3, "emotion": "angry" }\`
 - حركة في المكان: \`{ "t": 3.6, "type": "action", "actor": "rashid_1", "anim": "punch", "dur": 1, "emotion": "angry", "lookAt": "tariq_1" }\`
 - تحريك آلية: \`{ "t": 4, "type": "vehicle_move", "actor": "tank_1", "toX": 3.5, "toZ": -1, "toY": 6, "dur": 3.5 }\` (\`toY\` للطائرات)
-- إطلاق: \`{ "t": 7.5, "type": "fire", "actor": "tank_1", "weapon": "cannon|missile|rocket_salvo|autocannon|rifle", "targetX": -3, "targetZ": -1.5, "dur": 1.3 }\`
+- إطلاق: \`{ "t": 7.5, "type": "fire", "actor": "tank_1", "weapon": "cannon|missile|ballistic|rocket_salvo|autocannon|rifle", "targetX": -3, "targetZ": -1.5, "dur": 1.3 }\`
 - مؤثر: \`{ "t": 9, "type": "vfx", "effect": "explosion", "x": -2.5, "z": 0.5 }\`
 - كاميرا: \`{ "t": 0, "type": "camera", "mode": "establishing", "target": "rashid_1", "dur": 4 }\`
 - موسيقى أو صمت: \`{ "t": 11, "type": "music", "track": "silence", "volume": 0.5, "fade": 1.2 }\`
